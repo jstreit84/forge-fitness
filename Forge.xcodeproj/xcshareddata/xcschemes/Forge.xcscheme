@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "F6E7FED846B8BA96AD6130D8"
+               BlueprintIdentifier = "A2C8D6C3A9FC0BAAC2C1BFD5"
                BuildableName = "Forge.app"
                BlueprintName = "Forge"
                ReferencedContainer = "container:Forge.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F6E7FED846B8BA96AD6130D8"
+            BlueprintIdentifier = "A2C8D6C3A9FC0BAAC2C1BFD5"
             BuildableName = "Forge.app"
             BlueprintName = "Forge"
             ReferencedContainer = "container:Forge.xcodeproj">
@@ -41,7 +41,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EDC110852F61E63F5E69D472"
+               BlueprintIdentifier = "C7DB6CDB0B211A3EED019920"
                BuildableName = "ForgeTests.xctest"
                BlueprintName = "ForgeTests"
                ReferencedContainer = "container:Forge.xcodeproj">
@@ -63,7 +63,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F6E7FED846B8BA96AD6130D8"
+            BlueprintIdentifier = "A2C8D6C3A9FC0BAAC2C1BFD5"
             BuildableName = "Forge.app"
             BlueprintName = "Forge"
             ReferencedContainer = "container:Forge.xcodeproj">
@@ -80,7 +80,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F6E7FED846B8BA96AD6130D8"
+            BlueprintIdentifier = "A2C8D6C3A9FC0BAAC2C1BFD5"
             BuildableName = "Forge.app"
             BlueprintName = "Forge"
             ReferencedContainer = "container:Forge.xcodeproj">

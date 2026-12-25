@@ -130,6 +130,16 @@ final class FoodAITests: XCTestCase {
         XCTAssertThrowsError(try FoodAI.parse(try reply("end_turn", empty), status: 200))
     }
 
+    func testDietFlags() throws {
+        let request = try FoodAI.request(apiKey: "k", model: .opus, photo: nil, note: "toast", previous: nil, diets: [.glutenFree, .fasting])
+        let sent = String(decoding: request.httpBody!, as: UTF8.self)
+        XCTAssertTrue(sent.contains("diet_flags"))
+        XCTAssertFalse(sent.contains("fasting"))
+        let json = #"{"is_food":true,"meal_name":"Toast","items":[{"name":"Toast","portion":"1 slice","calories":80,"protein_g":3,"carbs_g":15,"fat_g":1,"fiber_g":1,"diet_flags":[{"diet":"glutenFree","reason":"Wheat bread"},{"diet":"keto","reason":"Carbs"}]}],"confidence":"high","assumptions":""}"#
+        let meal = try FoodAI.parse(try reply("end_turn", json), status: 200, diets: [.glutenFree])
+        XCTAssertEqual(meal.items[0].flags, [DietFlag(diet: .glutenFree, reason: "Wheat bread")])
+    }
+
     func testRequestShape() throws {
         let request = try FoodAI.request(apiKey: "k", model: .opus, photo: Data([1]), note: "with butter", previous: nil)
         let body = try JSONSerialization.jsonObject(with: request.httpBody!) as! [String: Any]
@@ -138,5 +148,51 @@ final class FoodAITests: XCTestCase {
         XCTAssertEqual(request.value(forHTTPHeaderField: "x-api-key"), "k")
         let haiku = try FoodAI.request(apiKey: "k", model: .haiku, photo: nil, note: "toast", previous: nil)
         XCTAssertNil(haiku.value(forHTTPHeaderField: "anthropic-beta"))
+    }
+}
+
+final class DietTests: XCTestCase {
+    func testKetoCapsCarbsAndKeepsCalories() {
+        let goal = Diet.adjust(MacroGoal(calories: 2200, protein: 160, carbs: 220, fat: 75), for: [.keto])
+        XCTAssertEqual(goal.carbs, 45)
+        XCTAssertEqual(goal.protein * 4 + goal.carbs * 4 + goal.fat * 9, 2200, accuracy: 5)
+        XCTAssertEqual(Diet.adjust(goal, for: [.keto]), goal)
+        XCTAssertEqual(Diet.adjust(MacroGoal(), for: [.vegan]), MacroGoal())
+    }
+
+    func testSelection() {
+        XCTAssertEqual(Diet.toggling(.carnivore, in: [.fasting, .vegan]), [.fasting, .carnivore])
+        XCTAssertEqual(Diet.toggling(.vegan, in: [.vegan]), [])
+        XCTAssertEqual(Diet.decode(Diet.encode(Diet.allCases)), Diet.allCases)
+    }
+
+    func testEatingWindow() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        func at(_ hour: Double) -> Date { Date(timeIntervalSince1970: hour * 3600) }
+        let noon = EatingWindow(startMinute: 12 * 60, hours: 8)
+        XCTAssertEqual(noon.status(at: at(11), calendar: calendar), .fasting(until: at(12)))
+        XCTAssertEqual(noon.status(at: at(12), calendar: calendar), .eating(until: at(20)))
+        XCTAssertEqual(noon.status(at: at(20), calendar: calendar), .fasting(until: at(36)))
+        let late = EatingWindow(startMinute: 20 * 60, hours: 6)
+        XCTAssertEqual(late.status(at: at(25), calendar: calendar), .eating(until: at(26)))
+    }
+}
+
+final class RecipeTests: XCTestCase {
+    func testRequestCarriesDietAndRemainingMacros() throws {
+        let request = try FoodAI.recipeRequest(
+            apiKey: "k", model: .opus, diets: [.vegan], meal: .dinner, wish: "tofu",
+            remaining: Macros(calories: 640, protein: 48, carbs: 60, fat: 20), avoid: ["Tofu Bowl"])
+        let sent = String(decoding: request.httpBody!, as: UTF8.self)
+        for expected in ["Vegan", "640", "Dinner", "Tofu Bowl"] { XCTAssertTrue(sent.contains(expected), expected) }
+    }
+
+    func testParsesRecipes() throws {
+        let json = #"{"recipes":[{"name":"Bowl","summary":"Quick","servings":2,"minutes":20,"ingredients":["200 g tofu"],"steps":["Fry it"],"calories":400,"protein_g":30,"carbs_g":20,"fat_g":18,"fiber_g":5,"check_labels":"Soy sauce"}]}"#
+        let data = try JSONSerialization.data(withJSONObject: ["stop_reason": "end_turn", "content": [["type": "text", "text": json]]] as [String: Any])
+        let recipes = try FoodAI.parseRecipes(data, status: 200)
+        XCTAssertEqual(recipes.first?.perServing.protein, 30)
+        XCTAssertEqual(recipes.first?.checkLabels, "Soy sauce")
     }
 }

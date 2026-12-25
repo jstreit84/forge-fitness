@@ -9,7 +9,8 @@ struct ForgeApp: App {
     @State private var store: WorkoutStore
 
     init() {
-        let container = try! ModelContainer(for: Workout.self, Routine.self, CustomExercise.self, WeighIn.self, FoodEntry.self)
+        let container = try! ModelContainer(for: Workout.self, Routine.self, CustomExercise.self, WeighIn.self, FoodEntry.self,
+                                            SavedRecipe.self)
         let health = HealthService()
         self.container = container
         _health = State(initialValue: health)

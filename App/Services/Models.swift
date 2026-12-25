@@ -88,6 +88,21 @@ final class WeighIn {
 }
 
 @Model
+final class SavedRecipe {
+    @Attribute(.unique) var id: UUID
+    var savedAt: Date
+    private var recipeData: Data
+
+    init(_ recipe: Recipe) {
+        id = recipe.id
+        savedAt = .now
+        recipeData = (try? JSONEncoder().encode(recipe)) ?? Data()
+    }
+
+    var recipe: Recipe? { try? JSONDecoder().decode(Recipe.self, from: recipeData) }
+}
+
+@Model
 final class FoodEntry {
     @Attribute(.unique) var id: UUID
     var date: Date

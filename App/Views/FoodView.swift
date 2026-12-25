@@ -37,6 +37,9 @@ private struct FoodDayView: View {
     @Environment(\.modelContext) private var context
     @Environment(HealthService.self) private var health
     @State private var draft: MealDraft?
+    @AppStorage(Diet.storageKey) private var storedDiets = ""
+    @AppStorage("fastingStart") private var fastingStart = 12 * 60
+    @AppStorage("fastingHours") private var fastingHours = 8
     @State private var showCamera = false
     @State private var showLibrary = false
     @State private var photo: PhotosPickerItem?
@@ -55,6 +58,13 @@ private struct FoodDayView: View {
                 MacroSummary(macros: entries.reduce(Macros()) { $0 + $1.macros }, goal: goal).padding(.vertical, 6)
             }
             Section {
+                if let window, Calendar.current.isDateInToday(day) { FastingStatus(window: window) }
+                NavigationLink { DietView() } label: {
+                    LabeledContent("Diet", value: diets.isEmpty ? "None" : diets.map(\.title).joined(separator: ", "))
+                }
+                NavigationLink { RecipesView() } label: { Label("Recipe ideas", systemImage: "book") }
+            }
+            Section {
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { showCamera = true } label: {
                         Label("Snap your meal", systemImage: "camera.fill").font(.headline)
@@ -69,7 +79,7 @@ private struct FoodDayView: View {
             Section("Meals") {
                 if entries.isEmpty { Text("Nothing logged yet.").foregroundStyle(.secondary) }
                 ForEach(entries) { entry in
-                    Button { draft = MealDraft(entry: entry) } label: { MealRow(entry: entry) }
+                    Button { draft = MealDraft(entry: entry) } label: { MealRow(entry: entry, isOutsideWindow: window.map { !$0.isOpen(at: entry.date) } ?? false) }
                         .buttonStyle(.plain)
                 }
                 .onDelete { offsets in
@@ -101,6 +111,12 @@ private struct FoodDayView: View {
         .sheet(item: $draft) { MealEditor(draft: $0) }
     }
 
+    private var diets: [Diet] { Diet.decode(storedDiets) }
+
+    private var window: EatingWindow? {
+        diets.contains(.fasting) ? EatingWindow(startMinute: fastingStart, hours: fastingHours) : nil
+    }
+
     /// Now, or the same time of day on an earlier date.
     private var entryDate: Date {
         if Calendar.current.isDateInToday(day) { return .now }
@@ -115,9 +131,12 @@ private struct FoodDayView: View {
 
 private struct MealRow: View {
     let entry: FoodEntry
+    let isOutsideWindow: Bool
 
     var body: some View {
         let macros = entry.macros
+        let broken = Set(entry.items.flatMap { $0.flags ?? [] }.map(\.diet))
+        let names = Diet.allCases.filter(broken.contains).map(\.title).joined(separator: ", ")
         HStack(spacing: 12) {
             if let photo = entry.photo, let image = UIImage(data: photo) {
                 Image(uiImage: image).resizable().scaledToFill().frame(width: 52, height: 52)
@@ -129,6 +148,8 @@ private struct MealRow: View {
                 Text("P \(Int(macros.protein.rounded()))  C \(Int(macros.carbs.rounded()))  F \(Int(macros.fat.rounded()))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if !names.isEmpty { Label("May not fit \(names)", systemImage: "exclamationmark.triangle").font(.caption) }
+                if isOutsideWindow { Label("Outside your eating window", systemImage: "clock").font(.caption) }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
@@ -230,6 +251,9 @@ struct MealEditor: View {
         ForEach($draft.items) { $item in
             Section {
                 TextField("Food", text: $item.name).font(.headline)
+                ForEach(item.flags ?? [], id: \.self) { flag in
+                    Label("May not fit \(flag.diet.title): \(flag.reason)", systemImage: "exclamationmark.triangle").font(.subheadline)
+                }
                 TextField("Portion", text: $item.portion).foregroundStyle(.secondary)
                 Stepper("Amount: \(NumberText.short(item.servings))x", value: $item.servings, in: 0.25...10, step: 0.25)
                 macroField("Calories", $item.macros.calories)
@@ -261,7 +285,7 @@ struct MealEditor: View {
     }
 
     private func run() {
-        let ai = FoodAI(apiKey: KeyStore.load(), model: model)
+        let ai = FoodAI(apiKey: KeyStore.load(), model: model, diets: Diet.selected)
         let named = draft.items.filter { !$0.name.isEmpty }
         let previous = named.isEmpty ? nil : MealEstimate(name: draft.name, items: named, confidence: .medium, assumptions: "")
         let note = [draft.note, request].filter { !$0.isEmpty }.joined(separator: ". ")

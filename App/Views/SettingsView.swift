@@ -134,7 +134,7 @@ private struct GoalCalculatorView: View {
     @State private var calculator = GoalCalculator()
 
     var body: some View {
-        let result = calculator.goal
+        let result = Diet.adjust(calculator.goal, for: Diet.selected)
         Form {
             Picker("Sex", selection: $calculator.sex) { ForEach(GoalCalculator.Sex.allCases) { Text($0.rawValue).tag($0) } }
             Stepper("Age: \(Int(calculator.age))", value: $calculator.age, in: 18...90)

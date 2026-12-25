@@ -25,6 +25,17 @@ Program removes that limit and is needed for TestFlight or the App Store.
 In Hevy, export your workouts as CSV. In Forge, go to Settings, **Import from Hevy (CSV)**. Weights, reps, RPE, notes,
 warm-ups and supersets come across. Distances do not. Importing the same file twice does not create duplicates.
 
+## Diets
+
+In the Food tab, tap **Diet** to follow one or more of ten diets. AI estimates then flag foods that may not fit, keto and
+carnivore offer matching macro goals, and intermittent fasting adds an eating-window timer. Flags are best guesses from a
+photo or description. Don't rely on them for celiac disease or allergies.
+
+## Recipes
+
+**Recipe ideas** in the Food tab asks the AI for three new recipes that fit your diets and the macros you have left today.
+You can name ingredients you have, save the ones you like, and log a serving with one tap. The macros are estimates.
+
 ## How it fits together
 
 | Folder | What's there |

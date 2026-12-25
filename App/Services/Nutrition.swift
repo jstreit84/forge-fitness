@@ -26,6 +26,8 @@ struct FoodItem: Codable, Hashable, Identifiable {
     var macros = Macros()
     /// Multiplier for eating more or less than that portion.
     var servings: Double = 1
+    /// Diets this food may not fit, from the AI. Nil when it was not checked.
+    var flags: [DietFlag]?
     var total: Macros { macros * servings }
 }
 
