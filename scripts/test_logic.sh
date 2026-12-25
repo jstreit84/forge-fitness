@@ -6,7 +6,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/Sources/Forge" "$work/Tests/ForgeTests"
 cd "$root"
-cp Shared/Exercises.swift Shared/LiveWorkout.swift Shared/WorkoutMath.swift Shared/SyncMessage.swift \
+cp Shared/Coach.swift Shared/Exercises.swift Shared/LiveWorkout.swift Shared/WorkoutMath.swift Shared/SyncMessage.swift \
    App/Services/Nutrition.swift App/Services/Diet.swift App/Services/FoodAI.swift App/Services/Recipes.swift \
    App/Services/HevyCSV.swift "$work/Sources/Forge/"
 cp Tests/*.swift "$work/Tests/ForgeTests/"

@@ -34,11 +34,18 @@ struct LiveSet: Codable, Hashable, Identifiable {
     var completedAt: Date?
     var previousWeightKg: Double?
     var previousReps: Int?
+    /// What `Coach` suggests for today.
+    var targetWeightKg: Double?
+    var targetReps: Int?
 
-    /// Marks the set done, filling anything left blank from the previous session.
+    /// What will be logged if the set is ticked now: what was typed, else the target, else last time.
+    var plannedWeightKg: Double? { weightKg ?? targetWeightKg ?? previousWeightKg }
+    var plannedReps: Int? { reps ?? targetReps ?? previousReps }
+
+    /// Marks the set done, filling in anything left blank.
     mutating func complete(at date: Date = .now) {
-        if weightKg == nil { weightKg = previousWeightKg }
-        if reps == nil { reps = previousReps }
+        weightKg = plannedWeightKg
+        reps = plannedReps
         isDone = true
         completedAt = date
     }
@@ -56,6 +63,8 @@ struct LiveExercise: Codable, Hashable, Identifiable {
     var info: ExerciseInfo
     var restSeconds = 120
     var notes = ""
+    /// Why today's targets are what they are.
+    var coachNote: String?
     /// Exercises sharing a number are performed as a superset.
     var superset: Int?
     var sets: [LiveSet] = [LiveSet()]

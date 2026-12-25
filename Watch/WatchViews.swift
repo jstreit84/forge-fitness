@@ -164,8 +164,8 @@ private struct WatchSetView: View {
             .disabled(!set.isDone && count < 1)
         }
         .onAppear {
-            weight = store.unit.fromKg(set.weightKg ?? set.previousWeightKg ?? 0)
-            count = Double(set.reps ?? set.previousReps ?? 0)
+            weight = store.unit.fromKg(set.plannedWeightKg ?? 0)
+            count = Double(set.plannedReps ?? 0)
             field = exercise.info.mode == .weightReps ? .weight : .count
         }
         // The phone changed this set.
@@ -194,8 +194,8 @@ private struct WatchSetView: View {
     }
 
     static func summary(_ set: LiveSet, _ mode: TrackingMode, _ unit: WeightUnit) -> String {
-        let count = set.reps ?? set.previousReps ?? 0
-        let kg = set.weightKg ?? set.previousWeightKg ?? 0
+        let count = set.plannedReps ?? 0
+        let kg = set.plannedWeightKg ?? 0
         if mode != .weightReps && kg == 0 { return "\(count) \(mode.countLabel)" }
         return "\(unit.text(kg)) x \(count)"
     }

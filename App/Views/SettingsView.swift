@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Query(sort: \Workout.startedAt) private var workouts: [Workout]
     @Query private var custom: [CustomExercise]
     @AppStorage("unit") private var unit: WeightUnit = .regional
+    @AppStorage("trainingGoal") private var trainingGoal: TrainingGoal = .muscle
     @AppStorage("foodModel") private var model: FoodAIModel = .opus
     @State private var goal = Preferences.goal
     @State private var key = KeyStore.load()
@@ -20,6 +21,13 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Picker("Training goal", selection: $trainingGoal) {
+                        ForEach(TrainingGoal.allCases) { Text($0.label).tag($0) }
+                    }
+                } footer: {
+                    Text("Sets the weight and reps Forge suggests, based on your last sessions. For better suggestions, tap a set's number to rate how hard it was (RPE). Go lighter or stop if something hurts.")
+                }
                 Section("Daily goals") {
                     goalField("Calories", $goal.calories)
                     goalField("Protein (g)", $goal.protein)

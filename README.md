@@ -25,6 +25,13 @@ Program removes that limit and is needed for TestFlight or the App Store.
 In Hevy, export your workouts as CSV. In Forge, go to Settings, **Import from Hevy (CSV)**. Weights, reps, RPE, notes,
 warm-ups and supersets come across. Distances do not. Importing the same file twice does not create duplicates.
 
+## Targets
+
+When you start a routine, Forge suggests a weight and reps for each set and says why. It adds weight once you reach the top
+of the rep range on every top set, otherwise it asks for another rep. It repeats the last session if that was near your
+limit, and goes about 10% lighter after a stall or three weeks away. Pick your training goal in Settings, or turn targets
+off there. Ticking a set without typing logs the target, so correct the numbers if you did something different.
+
 ## Diets
 
 In the Food tab, tap **Diet** to follow one or more of ten diets. AI estimates then flag foods that may not fit, keto and

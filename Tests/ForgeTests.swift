@@ -199,3 +199,69 @@ final class RecipeTests: XCTestCase {
         XCTAssertEqual(recipes.first?.checkLabels, "Soy sauce")
     }
 }
+
+final class CoachTests: XCTestCase {
+    private let bench = ExerciseLibrary.byName["Bench Press (Barbell)"]!
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    private func session(_ lb: Double, _ reps: [Int], rpe: Double? = nil, daysAgo: Double = 3) -> PastSession {
+        PastSession(date: now - daysAgo * 86_400, sets: reps.map {
+            LiveSet(weightKg: WeightUnit.lb.toKg(lb), reps: $0, rpe: rpe, isDone: true)
+        })
+    }
+
+    /// Targets as "weight x reps".
+    private func targets(_ info: ExerciseInfo, _ sessions: [PastSession], _ goal: TrainingGoal = .muscle) -> [String]? {
+        Coach.plan(info, sessions: sessions, goal: goal, unit: .lb, now: now)?.sets.map { "\(WeightUnit.lb.text($0.weightKg)) x \($0.reps)" }
+    }
+
+    func testAddsRepsThenWeight() {
+        XCTAssertEqual(targets(bench, [session(135, [10, 9, 8])]), ["135 x 10", "135 x 10", "135 x 9"])
+        XCTAssertEqual(targets(bench, [session(135, [10, 10, 10])]), ["140 x 8", "140 x 8", "140 x 8"])
+        let squat = ExerciseLibrary.byName["Squat (Barbell)"]!
+        XCTAssertEqual(targets(squat, [session(225, [10, 10])]), ["235 x 8", "235 x 8"])
+        XCTAssertNil(targets(bench, [session(135, [10])], .off))
+        XCTAssertNil(targets(bench, []))
+    }
+
+    func testEffortChangesTheTarget() {
+        XCTAssertEqual(targets(bench, [session(135, [7, 7], rpe: 7)]), ["140 x 6", "140 x 6"])
+        XCTAssertEqual(targets(bench, [session(135, [7, 7], rpe: 10)]), ["135 x 7", "135 x 7"])
+    }
+
+    func testBacksOffAfterAStallOrLayoff() {
+        let stuck = [session(200, [7, 7]), session(200, [7, 7], daysAgo: 7), session(200, [7, 7], daysAgo: 11)]
+        XCTAssertEqual(targets(bench, stuck), ["180 x 7", "180 x 7"])
+        // The lighter session must not count as another stall.
+        XCTAssertEqual(targets(bench, [session(180, [7, 7])] + stuck), ["180 x 8", "180 x 8"])
+        XCTAssertEqual(targets(bench, [session(200, [4]), session(200, [4], daysAgo: 7)]), ["180 x 6"])
+        XCTAssertEqual(targets(bench, [session(200, [8], daysAgo: 30)]), ["180 x 8"])
+    }
+
+    func testLightLiftsEarnBigJumps() {
+        let raise = ExerciseLibrary.byName["Lateral Raise (Dumbbell)"]!
+        XCTAssertEqual(targets(raise, [session(15, [15, 15])]), ["15 x 16", "15 x 16"])
+        XCTAssertEqual(targets(raise, [session(15, [20, 20])]), ["20 x 10", "20 x 10"])
+    }
+
+    func testBodyweightAndTimed() {
+        XCTAssertEqual(targets(ExerciseLibrary.byName["Pull Up"]!, [session(0, [6, 5])]), ["0 x 7", "0 x 6"])
+        XCTAssertEqual(targets(ExerciseLibrary.byName["Plank"]!, [session(0, [60])]), ["0 x 65"])
+        XCTAssertNil(targets(ExerciseLibrary.byName["Treadmill"]!, [session(0, [600])]))
+    }
+
+    func testWarmupsDoNotShiftWorkingSetsAndTickingLogsTheTarget() {
+        var past = session(135, [8, 8])
+        past.sets.insert(LiveSet(kind: .warmup, weightKg: 20, reps: 10, isDone: true), at: 0)
+        var ready = Coach.prepare(LiveExercise(info: bench, sets: [LiveSet(), LiveSet(), LiveSet()]), sessions: [past],
+                                  goal: .muscle, unit: .lb, now: now)
+        XCTAssertEqual(ready.sets.map(\.previousReps), [8, 8, nil])
+        XCTAssertEqual(ready.sets.map(\.targetReps), [9, 9, 9])
+        XCTAssertNotNil(ready.coachNote)
+        ready.sets[0].complete(at: now)
+        XCTAssertEqual(ready.sets[0].reps, 9)
+        ready.sets[1].reps = 6
+        ready.sets[1].complete(at: now)
+        XCTAssertEqual(ready.sets[1].reps, 6)
+    }
+}

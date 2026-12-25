@@ -21,6 +21,7 @@ final class WorkoutStore {
     private let context: ModelContext
     private let health: HealthService
     private var syncTask: Task<Void, Never>?
+    @ObservationIgnored private var sessionCache: (workoutCount: Int, sessions: [String: [PastSession]])?
     private static let restNotification = "rest-timer"
 
     private static var draftURL: URL {
@@ -184,32 +185,31 @@ final class WorkoutStore {
 
     // MARK: Previous performance
 
-    /// The most recent sets for each exercise, matched up set by set.
+    /// Last time's numbers and today's targets for each exercise.
     private func withPrevious(_ exercises: [LiveExercise]) -> [LiveExercise] {
         guard !exercises.isEmpty else { return [] }
-        var wanted = Set(exercises.map(\.info.name))
-        var found: [String: [LiveSet]] = [:]
+        let sessions = recentSessions()
+        return exercises.map {
+            Coach.prepare($0, sessions: sessions[$0.info.name] ?? [], goal: Preferences.trainingGoal, unit: Preferences.unit)
+        }
+    }
+
+    /// The last few sessions of every exercise, newest first. Kept until the history changes, because
+    /// the watch is sent fresh routines after every edit.
+    private func recentSessions() -> [String: [PastSession]] {
+        let count = (try? context.fetchCount(FetchDescriptor<Workout>())) ?? 0
+        if let cached = sessionCache, cached.workoutCount == count { return cached.sessions }
         var fetch = FetchDescriptor<Workout>(sortBy: [SortDescriptor(\.startedAt, order: .reverse)])
         fetch.fetchLimit = 200
-        for workout in (try? context.fetch(fetch)) ?? [] where !wanted.isEmpty {
-            for exercise in workout.exercises where wanted.contains(exercise.info.name) {
-                found[exercise.info.name] = exercise.sets
-                wanted.remove(exercise.info.name)
+        var sessions: [String: [PastSession]] = [:]
+        for workout in (try? context.fetch(fetch)) ?? [] {
+            for (name, entries) in Dictionary(grouping: workout.exercises, by: \.info.name)
+            where sessions[name, default: []].count < Coach.sessionsNeeded {
+                sessions[name, default: []].append(PastSession(date: workout.startedAt, sets: entries.flatMap(\.sets)))
             }
         }
-        return exercises.map { exercise in
-            var exercise = exercise
-            guard let previous = found[exercise.info.name] else { return exercise }
-            // A newly added exercise starts with as many sets as last time.
-            if exercise.sets.count == 1, exercise.sets[0].weightKg == nil, exercise.sets[0].reps == nil {
-                exercise.sets = previous.map { LiveSet(kind: $0.kind) }
-            }
-            for i in exercise.sets.indices where i < previous.count {
-                exercise.sets[i].previousWeightKg = previous[i].weightKg
-                exercise.sets[i].previousReps = previous[i].reps
-            }
-            return exercise
-        }
+        sessionCache = (count, sessions)
+        return sessions
     }
 
     // MARK: Rest timer
@@ -248,6 +248,10 @@ func clearedForReuse(_ exercises: [LiveExercise]) -> [LiveExercise] {
 enum Preferences {
     static var unit: WeightUnit {
         WeightUnit(rawValue: UserDefaults.standard.string(forKey: "unit") ?? "") ?? .regional
+    }
+
+    static var trainingGoal: TrainingGoal {
+        TrainingGoal(rawValue: UserDefaults.standard.string(forKey: "trainingGoal") ?? "") ?? .muscle
     }
 
     static var goal: MacroGoal {

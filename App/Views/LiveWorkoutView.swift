@@ -92,6 +92,9 @@ private struct ExerciseSection: View {
                 Spacer()
                 menu
             }
+            if let note = exercise.coachNote {
+                Label(note, systemImage: "target").font(.footnote).foregroundStyle(Theme.accent)
+            }
             TextField("Notes", text: Binding(get: { exercise.notes }, set: { new in edit { $0.notes = new } }))
                 .font(.footnote)
             HStack {
@@ -115,8 +118,7 @@ private struct ExerciseSection: View {
                 edit { exercise in
                     // Start from the set above, which is nearly always what comes next.
                     let last = exercise.sets.last
-                    exercise.sets.append(LiveSet(previousWeightKg: last?.weightKg ?? last?.previousWeightKg,
-                                                 previousReps: last?.reps ?? last?.previousReps))
+                    exercise.sets.append(LiveSet(previousWeightKg: last?.plannedWeightKg, previousReps: last?.plannedReps))
                 }
             }
             .font(.subheadline)
@@ -133,7 +135,7 @@ private struct ExerciseSection: View {
             if exercise.info.mode == .weightReps {
                 Button("Plate calculator", systemImage: "circle.circle") {
                     let set = exercise.sets.first { !$0.isDone } ?? exercise.sets.last
-                    showPlates(unit.fromKg(set?.weightKg ?? set?.previousWeightKg ?? 0))
+                    showPlates(unit.fromKg(set?.plannedWeightKg ?? 0))
                 }
                 Button("Add warm-up sets", systemImage: "thermometer.low", action: addWarmups)
             }
@@ -179,7 +181,7 @@ private struct ExerciseSection: View {
     /// Three lighter sets at 40, 60 and 80 percent of the first working set.
     private func addWarmups() {
         guard let work = exercise.sets.first(where: { $0.kind != .warmup }),
-              let kg = work.weightKg ?? work.previousWeightKg, kg > 0 else { return }
+              let kg = work.plannedWeightKg, kg > 0 else { return }
         let warmups = [(0.4, 10), (0.6, 6), (0.8, 3)].map { share, reps in
             let rounded = (unit.fromKg(kg * share) / unit.step).rounded() * unit.step
             return LiveSet(kind: .warmup, weightKg: unit.toKg(rounded), reps: reps)
@@ -221,10 +223,10 @@ private struct SetRow: View {
             }
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            NumberField(placeholder: set.previousWeightKg.map { unit.text($0) } ?? "0", value: weight)
+            NumberField(placeholder: set.plannedWeightKg.map { unit.text($0) } ?? "0", value: weight)
                 .fieldBox(width: 66)
                 .accessibilityLabel("Weight in \(unit.rawValue)")
-            NumberField(placeholder: set.previousReps.map(String.init) ?? "0", value: reps, decimal: false)
+            NumberField(placeholder: set.plannedReps.map(String.init) ?? "0", value: reps, decimal: false)
                 .fieldBox(width: 52)
                 .accessibilityLabel(mode.countLabel)
             Button {
@@ -236,7 +238,7 @@ private struct SetRow: View {
                     .frame(width: 40, height: 36)
             }
             .buttonStyle(.plain)
-            .disabled(!set.isDone && set.reps == nil && set.previousReps == nil)
+            .disabled(!set.isDone && set.plannedReps == nil)
             .accessibilityLabel(set.isDone ? "Mark set not done" : "Mark set done")
             .sensoryFeedback(.success, trigger: set.isDone) { _, isDone in isDone }
         }
