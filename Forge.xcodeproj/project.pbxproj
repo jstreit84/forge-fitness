@@ -7,68 +7,71 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		064047F01E7F6B51F8A635DD /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EF97284D17ACAB55F7F8249 /* SettingsView.swift */; };
-		0E6B3A7A988447503938EC27 /* ForgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBB7FB145C11CF5B3A31BA49 /* ForgeApp.swift */; };
-		15BDEA241B35D7B22CFBAD47 /* Recipes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23CA847E96463E4561C701F /* Recipes.swift */; };
-		199EB65A220D7E38513EC335 /* WorkoutMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BC2C1933879F7AA099EB449 /* WorkoutMath.swift */; };
-		1BA01B0C78EE7CB0EBF29BA0 /* WorkoutMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BC2C1933879F7AA099EB449 /* WorkoutMath.swift */; };
-		22705BA55EB8848882FED765 /* Exercises.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5161FBBF1F263B99184B55D /* Exercises.swift */; };
-		2521B477EB927F6752F11FFF /* ForgeWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A25357E97747225B13C6FA /* ForgeWatchApp.swift */; };
-		32AC9C1D1B64DACBCF0006F3 /* RecipesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9121279983C5400EA91B1298 /* RecipesView.swift */; };
-		358B3BD45D93446BBEB9CE25 /* ClosedWorkouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F92F3583246F66159791EBC /* ClosedWorkouts.swift */; };
-		3B274B06E60D12BC01F95374 /* HevyCSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E51F3054E0CB0F6B61716E /* HevyCSV.swift */; };
-		45071DCD5191111C769DE271 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB971BA16C23BF9CAC177AB /* Models.swift */; };
-		45190FEFF025DDB15FDFF532 /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E483C81AF963506BF46E38 /* WatchViews.swift */; };
-		49B83A7FACDADA36367D4E57 /* WorkoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E99AB2C98CA7520CBA6FF3 /* WorkoutStore.swift */; };
-		50ED333E2D978E5C5486D4CD /* FoodView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DFAB731DF0F9046BBC64E9 /* FoodView.swift */; };
-		5623A437C02C99602909E08F /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A015B9D484A4A9CA0C0733C /* TrendsView.swift */; };
-		5BFC72D901A7B810B5743215 /* LiveWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C88AD2040921B4F8A958AF /* LiveWorkoutView.swift */; };
-		688EEF993A64488CBFF3D976 /* Nutrition.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA68A635BE550A768C964A64 /* Nutrition.swift */; };
-		68FFF74C70F0E3FC10EB2C52 /* FoodAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5920F4EB503C5920E53826C9 /* FoodAI.swift */; };
-		786F46746300573217C1BA16 /* DeviceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99CDB76A0A8B8B36B215101 /* DeviceLink.swift */; };
-		796DF1C4280806E2FAEB7903 /* HealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA38BB699A162542842C048 /* HealthService.swift */; };
-		7D9FA1480FDC8D431EEDCB2F /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E59BD6E49978FD7C3001E17 /* TodayView.swift */; };
-		82BFE7CEF0EB58A80AA30B07 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90ECB808839D624D225444B8 /* Assets.xcassets */; };
-		8C6BACD9DA2DC01706FF5803 /* ForgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B405C0394CB519A26AD256 /* ForgeTests.swift */; };
-		92A44F2C305535B898DF8CA0 /* Exercises.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5161FBBF1F263B99184B55D /* Exercises.swift */; };
-		9E2088962E1D8088A0C02E03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 447F5FD19FA8E2A8D5D93449 /* Assets.xcassets */; };
-		B3E7F78ACC00111653371830 /* ClosedWorkouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F92F3583246F66159791EBC /* ClosedWorkouts.swift */; };
-		B68185F1D4986E201368EB44 /* DietView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE5314B9A0148151F4A0E86 /* DietView.swift */; };
-		C214289901D01F03F443EB07 /* LiveWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C6D1697984E056B1910E9A2 /* LiveWorkout.swift */; };
-		C30DCCDA3E04304BE43DB546 /* LiveWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C6D1697984E056B1910E9A2 /* LiveWorkout.swift */; };
-		C6A1F741D45670E5825F3D45 /* Diet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28168D5F664F3675007D62CD /* Diet.swift */; };
-		D6D3150FC58ECDCDAB8B0BDE /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8EFECEA2FAA4A3B63749B0 /* WatchStore.swift */; };
-		F327A87C7B1A6A9C8134C12D /* ForgeWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 2E725C740F2CE3E844C39508 /* ForgeWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		F34B5EFF1E13B2A1DB813999 /* TrainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7BBA85CB00368460D710368 /* TrainView.swift */; };
-		F4D03F2A01276DCB3F806713 /* DeviceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99CDB76A0A8B8B36B215101 /* DeviceLink.swift */; };
-		F6B060FD07EE28DA190E7168 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0699F49FC5A4E2C4421C44 /* Components.swift */; };
+		0771D61103F19543AA138069 /* RecipesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4D3B45B096851FE30E4F04 /* RecipesView.swift */; };
+		0C547501BC9F60AFDF3D0D64 /* LiveWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A68E3D54394FE87DE2F92422 /* LiveWorkout.swift */; };
+		1AB4E4885C8214868AFB50B4 /* Nutrition.swift in Sources */ = {isa = PBXBuildFile; fileRef = B24CB792472D0DE05D651BB7 /* Nutrition.swift */; };
+		1D63656604298F4F3334B00B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF65ECFFC4E1432982C03511 /* Models.swift */; };
+		22299AC2AD4655FC5067875A /* HealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7549A29FD0E7A4642919E1 /* HealthService.swift */; };
+		225601EDED37482FF9CB638D /* ForgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A3825D7ED631BB339F87B2 /* ForgeApp.swift */; };
+		259249B57C64FA3AC4035177 /* ClosedWorkouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5447CA202E57B0F29027F33 /* ClosedWorkouts.swift */; };
+		2EB605D761B6710068D8B076 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7EB969693097982EE1B8A2 /* SettingsView.swift */; };
+		343C459AB977FF9D5D4F06A8 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF25A701B5CE5F9ADE4E362D /* TodayView.swift */; };
+		37D78D31AD0679FF04AF8E9F /* FoodAI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F993B189BD964EDA6B17D36 /* FoodAI.swift */; };
+		41F19CD747DC665C2F4107A7 /* FoodView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25A04951566A579EC1A8439 /* FoodView.swift */; };
+		46C0114DB56E13C455EE3D5C /* LiveWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A68E3D54394FE87DE2F92422 /* LiveWorkout.swift */; };
+		5054764D181E2719A99935A5 /* DeviceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B60B721D90190139B0E717 /* DeviceLink.swift */; };
+		52B576C2236FD15BB181F995 /* TrainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD1B8A8EF5B8A98224D61A9 /* TrainView.swift */; };
+		5B22290D31F38C9C0F427978 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E4379B329EC4A9B581360485 /* Assets.xcassets */; };
+		6986909204785E6063CC24A5 /* ForgeWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 260108879C8B9DE827CE7EB6 /* ForgeWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6FDA326FC639969A4CC16FF6 /* LiveWorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C24AD30851A1CC87161EA7B /* LiveWorkoutView.swift */; };
+		72B41D22AF6F2023A2848D04 /* SyncMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6672F689491FE53B36E66E0 /* SyncMessage.swift */; };
+		7D2AD078D6449ABB9C46C27E /* PhotoAndKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5563FEBA6A72E6E91FB63DF9 /* PhotoAndKey.swift */; };
+		7DC3DB7CACC476A9774C6D98 /* Exercises.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D825EAC0805E3247D1DECA /* Exercises.swift */; };
+		863559F80ECB4A0DFF626DF9 /* WorkoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09B5FEBA502D690F265E95B0 /* WorkoutStore.swift */; };
+		942710DC7DFCC943BAA3172B /* Diet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDA2E8DEE9DC5D928456504 /* Diet.swift */; };
+		9A921113B15011EAB2A254A1 /* SyncMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6672F689491FE53B36E66E0 /* SyncMessage.swift */; };
+		9AB4F80D0C8D32848B9FDDC9 /* Recipes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D941501B093AB8168C5F69 /* Recipes.swift */; };
+		9CF7FDC25B78D97FC9724178 /* DeviceLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B60B721D90190139B0E717 /* DeviceLink.swift */; };
+		9D5BD9F98B93C70651D31204 /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2A475C94CA9E61BD7317DA /* WatchStore.swift */; };
+		9FC23CD536654CF3A6A5AE1E /* WorkoutMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DF888EF5B048DD0FF8E2D9 /* WorkoutMath.swift */; };
+		A1FB58DC292790B55CC24B45 /* Exercises.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D825EAC0805E3247D1DECA /* Exercises.swift */; };
+		A733C7E783E3B802EBA7198A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D39F5E8504FEF44DDE51979 /* Assets.xcassets */; };
+		B7E01E85539B4D40D796AB70 /* WorkoutMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DF888EF5B048DD0FF8E2D9 /* WorkoutMath.swift */; };
+		BCDD16D26634D64DED00263A /* HevyCSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ABDB5667257B9CA27307231 /* HevyCSV.swift */; };
+		C73F1544C346526DE9F23C73 /* DietView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC22A364500767B934D0C16E /* DietView.swift */; };
+		CB06B6271C0C487D319CC193 /* ForgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D2E4B0D679F965979D17131 /* ForgeTests.swift */; };
+		CF762E9C28881E73A0CC76DA /* ForgeWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA7DBDAAD93B48346C3E0372 /* ForgeWatchApp.swift */; };
+		DA4C7125EB731DAB4866C291 /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56E72EBD3EE74B37821D1CC9 /* WatchViews.swift */; };
+		DAD2FD69BFBC38A12C3DD960 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CE7AFC4556000B6C6C96D0A /* Components.swift */; };
+		E2B4388DB43778DF9AB2E62F /* ClosedWorkouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5447CA202E57B0F29027F33 /* ClosedWorkouts.swift */; };
+		F24D8BED66B8EF81F20E1E19 /* TrendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA54121C8404E6586E98D31 /* TrendsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		51DA23B84C6224D874732721 /* PBXContainerItemProxy */ = {
+		161023792130BF3DC244B189 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = DF11BD27E83DD10D7F5B6AB1 /* Project object */;
+			containerPortal = 9DD19FB33F5F9273C2C65B43 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = A2C8D6C3A9FC0BAAC2C1BFD5;
+			remoteGlobalIDString = 506A340B86C1C9B23D8CCDBE;
 			remoteInfo = Forge;
 		};
-		B032C000F471253DE21AC893 /* PBXContainerItemProxy */ = {
+		5BCFC108770B50772B8C65A8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = DF11BD27E83DD10D7F5B6AB1 /* Project object */;
+			containerPortal = 9DD19FB33F5F9273C2C65B43 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 7B9277D8C74E8818D025D4FC;
+			remoteGlobalIDString = 00BEA55C435B9529AC767E09;
 			remoteInfo = ForgeWatch;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		C80D72EDFD786AF6C15B6560 /* Embed Watch Content */ = {
+		E72FC9C249AB712DE2CABEE2 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				F327A87C7B1A6A9C8134C12D /* ForgeWatch.app in Embed Watch Content */,
+				6986909204785E6063CC24A5 /* ForgeWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -76,59 +79,61 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		06118DDFA1A6BCC6256DA58B /* Forge.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Forge.xcconfig; sourceTree = "<group>"; };
-		28168D5F664F3675007D62CD /* Diet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Diet.swift; sourceTree = "<group>"; };
-		2A015B9D484A4A9CA0C0733C /* TrendsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrendsView.swift; sourceTree = "<group>"; };
-		2E725C740F2CE3E844C39508 /* ForgeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ForgeWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		2EF97284D17ACAB55F7F8249 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		3881791B32ABC2E062EE673B /* ForgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ForgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		3BC2C1933879F7AA099EB449 /* WorkoutMath.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutMath.swift; sourceTree = "<group>"; };
-		3E4AC9414B1533F2CE8D4626 /* Forge.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Forge.entitlements; sourceTree = "<group>"; };
-		447F5FD19FA8E2A8D5D93449 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		49E483C81AF963506BF46E38 /* WatchViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
-		5920F4EB503C5920E53826C9 /* FoodAI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoodAI.swift; sourceTree = "<group>"; };
-		5AB971BA16C23BF9CAC177AB /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		5CE5314B9A0148151F4A0E86 /* DietView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DietView.swift; sourceTree = "<group>"; };
-		6C6D1697984E056B1910E9A2 /* LiveWorkout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveWorkout.swift; sourceTree = "<group>"; };
-		7E59BD6E49978FD7C3001E17 /* TodayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
-		8F92F3583246F66159791EBC /* ClosedWorkouts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClosedWorkouts.swift; sourceTree = "<group>"; };
-		90B405C0394CB519A26AD256 /* ForgeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ForgeTests.swift; sourceTree = "<group>"; };
-		90ECB808839D624D225444B8 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		9121279983C5400EA91B1298 /* RecipesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecipesView.swift; sourceTree = "<group>"; };
-		9E8EFECEA2FAA4A3B63749B0 /* WatchStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
-		A7BBA85CB00368460D710368 /* TrainView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrainView.swift; sourceTree = "<group>"; };
-		AF602CD1E27AC4CC69C93CEE /* Forge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forge.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B5C88AD2040921B4F8A958AF /* LiveWorkoutView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveWorkoutView.swift; sourceTree = "<group>"; };
-		BEA38BB699A162542842C048 /* HealthService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthService.swift; sourceTree = "<group>"; };
-		BF0699F49FC5A4E2C4421C44 /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
-		C2E99AB2C98CA7520CBA6FF3 /* WorkoutStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutStore.swift; sourceTree = "<group>"; };
-		C5E51F3054E0CB0F6B61716E /* HevyCSV.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HevyCSV.swift; sourceTree = "<group>"; };
-		C6A25357E97747225B13C6FA /* ForgeWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ForgeWatchApp.swift; sourceTree = "<group>"; };
-		C99CDB76A0A8B8B36B215101 /* DeviceLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceLink.swift; sourceTree = "<group>"; };
-		D23CA847E96463E4561C701F /* Recipes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Recipes.swift; sourceTree = "<group>"; };
-		DA68A635BE550A768C964A64 /* Nutrition.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Nutrition.swift; sourceTree = "<group>"; };
-		DCCDDF14B815D66AD9B1B5BE /* Watch-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Watch-Info.plist"; sourceTree = "<group>"; };
-		E5161FBBF1F263B99184B55D /* Exercises.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Exercises.swift; sourceTree = "<group>"; };
-		EBB7FB145C11CF5B3A31BA49 /* ForgeApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ForgeApp.swift; sourceTree = "<group>"; };
-		F3DFAB731DF0F9046BBC64E9 /* FoodView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoodView.swift; sourceTree = "<group>"; };
+		09B5FEBA502D690F265E95B0 /* WorkoutStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutStore.swift; sourceTree = "<group>"; };
+		0EA54121C8404E6586E98D31 /* TrendsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrendsView.swift; sourceTree = "<group>"; };
+		14D941501B093AB8168C5F69 /* Recipes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Recipes.swift; sourceTree = "<group>"; };
+		1CE7AFC4556000B6C6C96D0A /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		260108879C8B9DE827CE7EB6 /* ForgeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ForgeWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D2E4B0D679F965979D17131 /* ForgeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ForgeTests.swift; sourceTree = "<group>"; };
+		36DF888EF5B048DD0FF8E2D9 /* WorkoutMath.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkoutMath.swift; sourceTree = "<group>"; };
+		3BD1B8A8EF5B8A98224D61A9 /* TrainView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrainView.swift; sourceTree = "<group>"; };
+		46BAFA615B368D9791F187A0 /* Forge.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Forge.entitlements; sourceTree = "<group>"; };
+		4ABDB5667257B9CA27307231 /* HevyCSV.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HevyCSV.swift; sourceTree = "<group>"; };
+		4D7EB969693097982EE1B8A2 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5563FEBA6A72E6E91FB63DF9 /* PhotoAndKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoAndKey.swift; sourceTree = "<group>"; };
+		56E72EBD3EE74B37821D1CC9 /* WatchViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
+		5F993B189BD964EDA6B17D36 /* FoodAI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoodAI.swift; sourceTree = "<group>"; };
+		67904F8D2EED8B504AAD1978 /* Watch-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Watch-Info.plist"; sourceTree = "<group>"; };
+		6C24AD30851A1CC87161EA7B /* LiveWorkoutView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveWorkoutView.swift; sourceTree = "<group>"; };
+		6E7549A29FD0E7A4642919E1 /* HealthService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthService.swift; sourceTree = "<group>"; };
+		7E2A475C94CA9E61BD7317DA /* WatchStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
+		870D43195F24FA10591DCCC3 /* Forge.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Forge.xcconfig; sourceTree = "<group>"; };
+		8D39F5E8504FEF44DDE51979 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8FD11A49334BB242FCF896F6 /* Forge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Forge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		96A3825D7ED631BB339F87B2 /* ForgeApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ForgeApp.swift; sourceTree = "<group>"; };
+		A20DFD72E70F8D67596B1148 /* ForgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ForgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A68E3D54394FE87DE2F92422 /* LiveWorkout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveWorkout.swift; sourceTree = "<group>"; };
+		AA7DBDAAD93B48346C3E0372 /* ForgeWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ForgeWatchApp.swift; sourceTree = "<group>"; };
+		AB4D3B45B096851FE30E4F04 /* RecipesView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecipesView.swift; sourceTree = "<group>"; };
+		B24CB792472D0DE05D651BB7 /* Nutrition.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Nutrition.swift; sourceTree = "<group>"; };
+		B3B60B721D90190139B0E717 /* DeviceLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceLink.swift; sourceTree = "<group>"; };
+		B6672F689491FE53B36E66E0 /* SyncMessage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncMessage.swift; sourceTree = "<group>"; };
+		BF65ECFFC4E1432982C03511 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C5447CA202E57B0F29027F33 /* ClosedWorkouts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClosedWorkouts.swift; sourceTree = "<group>"; };
+		D5D825EAC0805E3247D1DECA /* Exercises.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Exercises.swift; sourceTree = "<group>"; };
+		E4379B329EC4A9B581360485 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F25A04951566A579EC1A8439 /* FoodView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FoodView.swift; sourceTree = "<group>"; };
+		FC22A364500767B934D0C16E /* DietView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DietView.swift; sourceTree = "<group>"; };
+		FEDA2E8DEE9DC5D928456504 /* Diet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Diet.swift; sourceTree = "<group>"; };
+		FF25A701B5CE5F9ADE4E362D /* TodayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		45A298A5ED6BE9BB42A30C53 /* Frameworks */ = {
+		026CE49AC33F4910CCC68A36 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		897AC6EBFD232518E72ADF48 /* Frameworks */ = {
+		3C2C2EBB1CBAB6406D5D0DB0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		93CC027ADB7D6C9B664D3D15 /* Frameworks */ = {
+		F25C4A0EE35394A1C54EC623 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -138,128 +143,130 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		01E9A83682E80004E104751E /* Shared */ = {
+		251FD861E824951F0013E3B2 = {
 			isa = PBXGroup;
 			children = (
-				8F92F3583246F66159791EBC /* ClosedWorkouts.swift */,
-				C99CDB76A0A8B8B36B215101 /* DeviceLink.swift */,
-				E5161FBBF1F263B99184B55D /* Exercises.swift */,
-				6C6D1697984E056B1910E9A2 /* LiveWorkout.swift */,
-				3BC2C1933879F7AA099EB449 /* WorkoutMath.swift */,
-			);
-			name = Shared;
-			path = Shared;
-			sourceTree = "<group>";
-		};
-		1389E0F40691F6E730F001C8 = {
-			isa = PBXGroup;
-			children = (
-				ECE1D4CBE0FC360ACDE2F4B6 /* Products */,
-				BD673E09C31A3ACF6A6F59D5 /* Config */,
-				01E9A83682E80004E104751E /* Shared */,
-				703EF876AD934FD7D2DE9304 /* App */,
-				604DFA43DEB862376EB5B4ED /* Watch */,
-				5FCDF5A07B4FA1358FAAB37C /* Tests */,
+				AA5E08EF132343DFC1F5E9BF /* Products */,
+				8975DEC7D77C8F98213A9FD6 /* Config */,
+				CC1ADB4602B6BDE2E3113B31 /* Shared */,
+				C58F0106ED69C3544660870D /* App */,
+				E41337CC9CFAA1B07C451221 /* Watch */,
+				F588DBC10B4EA5E38342F1F5 /* Tests */,
 			);
 			sourceTree = "<group>";
 		};
-		2219B00D08AE27CE36A1D86F /* Views */ = {
+		2AC6C10E5FE14092034CC133 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				BF0699F49FC5A4E2C4421C44 /* Components.swift */,
-				5CE5314B9A0148151F4A0E86 /* DietView.swift */,
-				F3DFAB731DF0F9046BBC64E9 /* FoodView.swift */,
-				B5C88AD2040921B4F8A958AF /* LiveWorkoutView.swift */,
-				9121279983C5400EA91B1298 /* RecipesView.swift */,
-				2EF97284D17ACAB55F7F8249 /* SettingsView.swift */,
-				7E59BD6E49978FD7C3001E17 /* TodayView.swift */,
-				A7BBA85CB00368460D710368 /* TrainView.swift */,
-				2A015B9D484A4A9CA0C0733C /* TrendsView.swift */,
+				1CE7AFC4556000B6C6C96D0A /* Components.swift */,
+				FC22A364500767B934D0C16E /* DietView.swift */,
+				F25A04951566A579EC1A8439 /* FoodView.swift */,
+				6C24AD30851A1CC87161EA7B /* LiveWorkoutView.swift */,
+				AB4D3B45B096851FE30E4F04 /* RecipesView.swift */,
+				4D7EB969693097982EE1B8A2 /* SettingsView.swift */,
+				FF25A701B5CE5F9ADE4E362D /* TodayView.swift */,
+				3BD1B8A8EF5B8A98224D61A9 /* TrainView.swift */,
+				0EA54121C8404E6586E98D31 /* TrendsView.swift */,
 			);
 			name = Views;
 			path = Views;
 			sourceTree = "<group>";
 		};
-		5FCDF5A07B4FA1358FAAB37C /* Tests */ = {
+		6B1AB086E628017E72F1D4C5 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				90B405C0394CB519A26AD256 /* ForgeTests.swift */,
-			);
-			name = Tests;
-			path = Tests;
-			sourceTree = "<group>";
-		};
-		604DFA43DEB862376EB5B4ED /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				90ECB808839D624D225444B8 /* Assets.xcassets */,
-				C6A25357E97747225B13C6FA /* ForgeWatchApp.swift */,
-				9E8EFECEA2FAA4A3B63749B0 /* WatchStore.swift */,
-				49E483C81AF963506BF46E38 /* WatchViews.swift */,
-			);
-			name = Watch;
-			path = Watch;
-			sourceTree = "<group>";
-		};
-		703EF876AD934FD7D2DE9304 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				447F5FD19FA8E2A8D5D93449 /* Assets.xcassets */,
-				EBB7FB145C11CF5B3A31BA49 /* ForgeApp.swift */,
-				D39061D6CA013AC089D13C18 /* Services */,
-				2219B00D08AE27CE36A1D86F /* Views */,
-			);
-			name = App;
-			path = App;
-			sourceTree = "<group>";
-		};
-		BD673E09C31A3ACF6A6F59D5 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				06118DDFA1A6BCC6256DA58B /* Forge.xcconfig */,
-				3E4AC9414B1533F2CE8D4626 /* Forge.entitlements */,
-				DCCDDF14B815D66AD9B1B5BE /* Watch-Info.plist */,
-			);
-			name = Config;
-			path = Config;
-			sourceTree = "<group>";
-		};
-		D39061D6CA013AC089D13C18 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				28168D5F664F3675007D62CD /* Diet.swift */,
-				5920F4EB503C5920E53826C9 /* FoodAI.swift */,
-				BEA38BB699A162542842C048 /* HealthService.swift */,
-				C5E51F3054E0CB0F6B61716E /* HevyCSV.swift */,
-				5AB971BA16C23BF9CAC177AB /* Models.swift */,
-				DA68A635BE550A768C964A64 /* Nutrition.swift */,
-				D23CA847E96463E4561C701F /* Recipes.swift */,
-				C2E99AB2C98CA7520CBA6FF3 /* WorkoutStore.swift */,
+				FEDA2E8DEE9DC5D928456504 /* Diet.swift */,
+				5F993B189BD964EDA6B17D36 /* FoodAI.swift */,
+				6E7549A29FD0E7A4642919E1 /* HealthService.swift */,
+				4ABDB5667257B9CA27307231 /* HevyCSV.swift */,
+				BF65ECFFC4E1432982C03511 /* Models.swift */,
+				B24CB792472D0DE05D651BB7 /* Nutrition.swift */,
+				5563FEBA6A72E6E91FB63DF9 /* PhotoAndKey.swift */,
+				14D941501B093AB8168C5F69 /* Recipes.swift */,
+				09B5FEBA502D690F265E95B0 /* WorkoutStore.swift */,
 			);
 			name = Services;
 			path = Services;
 			sourceTree = "<group>";
 		};
-		ECE1D4CBE0FC360ACDE2F4B6 /* Products */ = {
+		8975DEC7D77C8F98213A9FD6 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				AF602CD1E27AC4CC69C93CEE /* Forge.app */,
-				2E725C740F2CE3E844C39508 /* ForgeWatch.app */,
-				3881791B32ABC2E062EE673B /* ForgeTests.xctest */,
+				870D43195F24FA10591DCCC3 /* Forge.xcconfig */,
+				46BAFA615B368D9791F187A0 /* Forge.entitlements */,
+				67904F8D2EED8B504AAD1978 /* Watch-Info.plist */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		AA5E08EF132343DFC1F5E9BF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8FD11A49334BB242FCF896F6 /* Forge.app */,
+				260108879C8B9DE827CE7EB6 /* ForgeWatch.app */,
+				A20DFD72E70F8D67596B1148 /* ForgeTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C58F0106ED69C3544660870D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8D39F5E8504FEF44DDE51979 /* Assets.xcassets */,
+				96A3825D7ED631BB339F87B2 /* ForgeApp.swift */,
+				6B1AB086E628017E72F1D4C5 /* Services */,
+				2AC6C10E5FE14092034CC133 /* Views */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		CC1ADB4602B6BDE2E3113B31 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C5447CA202E57B0F29027F33 /* ClosedWorkouts.swift */,
+				B3B60B721D90190139B0E717 /* DeviceLink.swift */,
+				D5D825EAC0805E3247D1DECA /* Exercises.swift */,
+				A68E3D54394FE87DE2F92422 /* LiveWorkout.swift */,
+				B6672F689491FE53B36E66E0 /* SyncMessage.swift */,
+				36DF888EF5B048DD0FF8E2D9 /* WorkoutMath.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E41337CC9CFAA1B07C451221 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				E4379B329EC4A9B581360485 /* Assets.xcassets */,
+				AA7DBDAAD93B48346C3E0372 /* ForgeWatchApp.swift */,
+				7E2A475C94CA9E61BD7317DA /* WatchStore.swift */,
+				56E72EBD3EE74B37821D1CC9 /* WatchViews.swift */,
+			);
+			name = Watch;
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		F588DBC10B4EA5E38342F1F5 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2D2E4B0D679F965979D17131 /* ForgeTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7B9277D8C74E8818D025D4FC /* ForgeWatch */ = {
+		00BEA55C435B9529AC767E09 /* ForgeWatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 312060632A3F217022E9C8D7 /* Build configuration list for PBXNativeTarget "ForgeWatch" */;
+			buildConfigurationList = 48C108EAF39FF4A000B80391 /* Build configuration list for PBXNativeTarget "ForgeWatch" */;
 			buildPhases = (
-				C979704EED640D44162F68C2 /* Sources */,
-				93CC027ADB7D6C9B664D3D15 /* Frameworks */,
-				D898BCD51A9B17E6A50ED9AC /* Resources */,
+				6EB48822187E873EDACD2D6D /* Sources */,
+				3C2C2EBB1CBAB6406D5D0DB0 /* Frameworks */,
+				3BE288FE726D750C25010240 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -267,56 +274,56 @@
 			);
 			name = ForgeWatch;
 			productName = ForgeWatch;
-			productReference = 2E725C740F2CE3E844C39508 /* ForgeWatch.app */;
+			productReference = 260108879C8B9DE827CE7EB6 /* ForgeWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A2C8D6C3A9FC0BAAC2C1BFD5 /* Forge */ = {
+		506A340B86C1C9B23D8CCDBE /* Forge */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 32C27741836F9A92F50289D2 /* Build configuration list for PBXNativeTarget "Forge" */;
+			buildConfigurationList = 4138F97F58FA7761F604B275 /* Build configuration list for PBXNativeTarget "Forge" */;
 			buildPhases = (
-				A44BBE2CFF5EA1A2E39FDDF4 /* Sources */,
-				45A298A5ED6BE9BB42A30C53 /* Frameworks */,
-				76B6B39769C776BB64871FEC /* Resources */,
-				C80D72EDFD786AF6C15B6560 /* Embed Watch Content */,
+				933489331DC7A90722A7E5C8 /* Sources */,
+				026CE49AC33F4910CCC68A36 /* Frameworks */,
+				99E5AD1FC4121FBDEF14B30F /* Resources */,
+				E72FC9C249AB712DE2CABEE2 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				8451F8BED0008E79CE8FB3CF /* PBXTargetDependency */,
+				FD63076FFC08B65129352233 /* PBXTargetDependency */,
 			);
 			name = Forge;
 			productName = Forge;
-			productReference = AF602CD1E27AC4CC69C93CEE /* Forge.app */;
+			productReference = 8FD11A49334BB242FCF896F6 /* Forge.app */;
 			productType = "com.apple.product-type.application";
 		};
-		C7DB6CDB0B211A3EED019920 /* ForgeTests */ = {
+		A46252B6A800BC9AB2165733 /* ForgeTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 22162869B0282AF0F8B05843 /* Build configuration list for PBXNativeTarget "ForgeTests" */;
+			buildConfigurationList = CE00CA834D235AEF750DD30E /* Build configuration list for PBXNativeTarget "ForgeTests" */;
 			buildPhases = (
-				4307D09341CCD421612C8FDF /* Sources */,
-				897AC6EBFD232518E72ADF48 /* Frameworks */,
-				410E208212611148C7F829DB /* Resources */,
+				66BD272C3FA00A616A527127 /* Sources */,
+				F25C4A0EE35394A1C54EC623 /* Frameworks */,
+				9BE10D35D080D06EF3730BA3 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				AA3C2057D9766F6E71ACD535 /* PBXTargetDependency */,
+				F779CDC089853AD7BE8F3F90 /* PBXTargetDependency */,
 			);
 			name = ForgeTests;
 			productName = ForgeTests;
-			productReference = 3881791B32ABC2E062EE673B /* ForgeTests.xctest */;
+			productReference = A20DFD72E70F8D67596B1148 /* ForgeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		DF11BD27E83DD10D7F5B6AB1 /* Project object */ = {
+		9DD19FB33F5F9273C2C65B43 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = B44F6CC87EEF05915221C4D3 /* Build configuration list for PBXProject "Forge" */;
+			buildConfigurationList = D2AFA40E7F935CB1372D3F6F /* Build configuration list for PBXProject "Forge" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -324,121 +331,314 @@
 				en,
 				Base,
 			);
-			mainGroup = 1389E0F40691F6E730F001C8;
+			mainGroup = 251FD861E824951F0013E3B2;
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 100;
-			productRefGroup = ECE1D4CBE0FC360ACDE2F4B6 /* Products */;
+			productRefGroup = AA5E08EF132343DFC1F5E9BF /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A2C8D6C3A9FC0BAAC2C1BFD5 /* Forge */,
-				7B9277D8C74E8818D025D4FC /* ForgeWatch */,
-				C7DB6CDB0B211A3EED019920 /* ForgeTests */,
+				506A340B86C1C9B23D8CCDBE /* Forge */,
+				00BEA55C435B9529AC767E09 /* ForgeWatch */,
+				A46252B6A800BC9AB2165733 /* ForgeTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		410E208212611148C7F829DB /* Resources */ = {
+		3BE288FE726D750C25010240 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5B22290D31F38C9C0F427978 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		76B6B39769C776BB64871FEC /* Resources */ = {
+		99E5AD1FC4121FBDEF14B30F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9E2088962E1D8088A0C02E03 /* Assets.xcassets in Resources */,
+				A733C7E783E3B802EBA7198A /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D898BCD51A9B17E6A50ED9AC /* Resources */ = {
+		9BE10D35D080D06EF3730BA3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				82BFE7CEF0EB58A80AA30B07 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		4307D09341CCD421612C8FDF /* Sources */ = {
+		66BD272C3FA00A616A527127 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8C6BACD9DA2DC01706FF5803 /* ForgeTests.swift in Sources */,
+				CB06B6271C0C487D319CC193 /* ForgeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A44BBE2CFF5EA1A2E39FDDF4 /* Sources */ = {
+		6EB48822187E873EDACD2D6D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B3E7F78ACC00111653371830 /* ClosedWorkouts.swift in Sources */,
-				786F46746300573217C1BA16 /* DeviceLink.swift in Sources */,
-				22705BA55EB8848882FED765 /* Exercises.swift in Sources */,
-				C214289901D01F03F443EB07 /* LiveWorkout.swift in Sources */,
-				1BA01B0C78EE7CB0EBF29BA0 /* WorkoutMath.swift in Sources */,
-				0E6B3A7A988447503938EC27 /* ForgeApp.swift in Sources */,
-				C6A1F741D45670E5825F3D45 /* Diet.swift in Sources */,
-				68FFF74C70F0E3FC10EB2C52 /* FoodAI.swift in Sources */,
-				796DF1C4280806E2FAEB7903 /* HealthService.swift in Sources */,
-				3B274B06E60D12BC01F95374 /* HevyCSV.swift in Sources */,
-				45071DCD5191111C769DE271 /* Models.swift in Sources */,
-				688EEF993A64488CBFF3D976 /* Nutrition.swift in Sources */,
-				15BDEA241B35D7B22CFBAD47 /* Recipes.swift in Sources */,
-				49B83A7FACDADA36367D4E57 /* WorkoutStore.swift in Sources */,
-				F6B060FD07EE28DA190E7168 /* Components.swift in Sources */,
-				B68185F1D4986E201368EB44 /* DietView.swift in Sources */,
-				50ED333E2D978E5C5486D4CD /* FoodView.swift in Sources */,
-				5BFC72D901A7B810B5743215 /* LiveWorkoutView.swift in Sources */,
-				32AC9C1D1B64DACBCF0006F3 /* RecipesView.swift in Sources */,
-				064047F01E7F6B51F8A635DD /* SettingsView.swift in Sources */,
-				7D9FA1480FDC8D431EEDCB2F /* TodayView.swift in Sources */,
-				F34B5EFF1E13B2A1DB813999 /* TrainView.swift in Sources */,
-				5623A437C02C99602909E08F /* TrendsView.swift in Sources */,
+				259249B57C64FA3AC4035177 /* ClosedWorkouts.swift in Sources */,
+				5054764D181E2719A99935A5 /* DeviceLink.swift in Sources */,
+				7DC3DB7CACC476A9774C6D98 /* Exercises.swift in Sources */,
+				0C547501BC9F60AFDF3D0D64 /* LiveWorkout.swift in Sources */,
+				72B41D22AF6F2023A2848D04 /* SyncMessage.swift in Sources */,
+				B7E01E85539B4D40D796AB70 /* WorkoutMath.swift in Sources */,
+				CF762E9C28881E73A0CC76DA /* ForgeWatchApp.swift in Sources */,
+				9D5BD9F98B93C70651D31204 /* WatchStore.swift in Sources */,
+				DA4C7125EB731DAB4866C291 /* WatchViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C979704EED640D44162F68C2 /* Sources */ = {
+		933489331DC7A90722A7E5C8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				358B3BD45D93446BBEB9CE25 /* ClosedWorkouts.swift in Sources */,
-				F4D03F2A01276DCB3F806713 /* DeviceLink.swift in Sources */,
-				92A44F2C305535B898DF8CA0 /* Exercises.swift in Sources */,
-				C30DCCDA3E04304BE43DB546 /* LiveWorkout.swift in Sources */,
-				199EB65A220D7E38513EC335 /* WorkoutMath.swift in Sources */,
-				2521B477EB927F6752F11FFF /* ForgeWatchApp.swift in Sources */,
-				D6D3150FC58ECDCDAB8B0BDE /* WatchStore.swift in Sources */,
-				45190FEFF025DDB15FDFF532 /* WatchViews.swift in Sources */,
+				E2B4388DB43778DF9AB2E62F /* ClosedWorkouts.swift in Sources */,
+				9CF7FDC25B78D97FC9724178 /* DeviceLink.swift in Sources */,
+				A1FB58DC292790B55CC24B45 /* Exercises.swift in Sources */,
+				46C0114DB56E13C455EE3D5C /* LiveWorkout.swift in Sources */,
+				9A921113B15011EAB2A254A1 /* SyncMessage.swift in Sources */,
+				9FC23CD536654CF3A6A5AE1E /* WorkoutMath.swift in Sources */,
+				225601EDED37482FF9CB638D /* ForgeApp.swift in Sources */,
+				942710DC7DFCC943BAA3172B /* Diet.swift in Sources */,
+				37D78D31AD0679FF04AF8E9F /* FoodAI.swift in Sources */,
+				22299AC2AD4655FC5067875A /* HealthService.swift in Sources */,
+				BCDD16D26634D64DED00263A /* HevyCSV.swift in Sources */,
+				1D63656604298F4F3334B00B /* Models.swift in Sources */,
+				1AB4E4885C8214868AFB50B4 /* Nutrition.swift in Sources */,
+				7D2AD078D6449ABB9C46C27E /* PhotoAndKey.swift in Sources */,
+				9AB4F80D0C8D32848B9FDDC9 /* Recipes.swift in Sources */,
+				863559F80ECB4A0DFF626DF9 /* WorkoutStore.swift in Sources */,
+				DAD2FD69BFBC38A12C3DD960 /* Components.swift in Sources */,
+				C73F1544C346526DE9F23C73 /* DietView.swift in Sources */,
+				41F19CD747DC665C2F4107A7 /* FoodView.swift in Sources */,
+				6FDA326FC639969A4CC16FF6 /* LiveWorkoutView.swift in Sources */,
+				0771D61103F19543AA138069 /* RecipesView.swift in Sources */,
+				2EB605D761B6710068D8B076 /* SettingsView.swift in Sources */,
+				343C459AB977FF9D5D4F06A8 /* TodayView.swift in Sources */,
+				52B576C2236FD15BB181F995 /* TrainView.swift in Sources */,
+				F24D8BED66B8EF81F20E1E19 /* TrendsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		8451F8BED0008E79CE8FB3CF /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = ForgeWatch;
-			target = 7B9277D8C74E8818D025D4FC /* ForgeWatch */;
-			targetProxy = B032C000F471253DE21AC893 /* PBXContainerItemProxy */;
-		};
-		AA3C2057D9766F6E71ACD535 /* PBXTargetDependency */ = {
+		F779CDC089853AD7BE8F3F90 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = Forge;
-			target = A2C8D6C3A9FC0BAAC2C1BFD5 /* Forge */;
-			targetProxy = 51DA23B84C6224D874732721 /* PBXContainerItemProxy */;
+			target = 506A340B86C1C9B23D8CCDBE /* Forge */;
+			targetProxy = 161023792130BF3DC244B189 /* PBXContainerItemProxy */;
+		};
+		FD63076FFC08B65129352233 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ForgeWatch;
+			target = 00BEA55C435B9529AC767E09 /* ForgeWatch */;
+			targetProxy = 5BCFC108770B50772B8C65A8 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		1634CBACCA0DC1725E9876AB /* Debug */ = {
+		01A309242FA2C9305F3DEE47 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 06118DDFA1A6BCC6256DA58B /* Forge.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Forge.app/Forge";
+			};
+			name = Debug;
+		};
+		493E547789AD63B2DA5F8F74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 870D43195F24FA10591DCCC3 /* Forge.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = "$(FORGE_VERSION)";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		53548F197C362D3F9552F4B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Forge.app/Forge";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B4AEBD4FD65190C521FE043C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Watch-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Forge;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(FORGE_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).watchkitapp";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		BD27053B662B09FAAED3C2F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Forge;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Forge uses the camera to photograph meals and estimate their macros.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CC8A2E3C11212613504A7140 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Forge;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Forge uses the camera to photograph meals and estimate their macros.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E170FCED5214C59C24D7C55E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Watch-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Forge;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(FORGE_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).watchkitapp";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		F988FD7CF0AA12889F8227A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 870D43195F24FA10591DCCC3 /* Forge.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -503,236 +703,46 @@
 			};
 			name = Debug;
 		};
-		4764345359BA8CB7387F6120 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Forge;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Forge uses the camera to photograph meals and estimate their macros.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID)";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		48BA9BB994C0DAF0EC7A005B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).tests";
-				SDKROOT = iphoneos;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Forge.app/Forge";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		4A6947BA7975260C202B53F3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 06118DDFA1A6BCC6256DA58B /* Forge.xcconfig */;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_STYLE = Automatic;
-				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = "$(FORGE_VERSION)";
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
-		6EA9976F71EDEB86C76D6DBD /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Config/Watch-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Forge;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(FORGE_BUNDLE_ID)";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).watchkitapp";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
-		};
-		A33DDD9F4B2A30900014A962 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Forge;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Forge uses the camera to photograph meals and estimate their macros.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID)";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		AF75D22E271B8E35960A9012 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/Forge.entitlements;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Config/Watch-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Forge;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Forge reads activity, heart rate, sleep, weight and workouts to show your day and track your training.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Forge saves your workouts, meals and body weight to Apple Health.";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(FORGE_BUNDLE_ID)";
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).watchkitapp";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
-		EF4B7F650C8DBACC38C9255D /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(FORGE_BUNDLE_ID).tests";
-				SDKROOT = iphoneos;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Forge.app/Forge";
-			};
-			name = Debug;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		22162869B0282AF0F8B05843 /* Build configuration list for PBXNativeTarget "ForgeTests" */ = {
+		4138F97F58FA7761F604B275 /* Build configuration list for PBXNativeTarget "Forge" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				48BA9BB994C0DAF0EC7A005B /* Release */,
-				EF4B7F650C8DBACC38C9255D /* Debug */,
+				BD27053B662B09FAAED3C2F2 /* Release */,
+				CC8A2E3C11212613504A7140 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		312060632A3F217022E9C8D7 /* Build configuration list for PBXNativeTarget "ForgeWatch" */ = {
+		48C108EAF39FF4A000B80391 /* Build configuration list for PBXNativeTarget "ForgeWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AF75D22E271B8E35960A9012 /* Release */,
-				6EA9976F71EDEB86C76D6DBD /* Debug */,
+				B4AEBD4FD65190C521FE043C /* Release */,
+				E170FCED5214C59C24D7C55E /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		32C27741836F9A92F50289D2 /* Build configuration list for PBXNativeTarget "Forge" */ = {
+		CE00CA834D235AEF750DD30E /* Build configuration list for PBXNativeTarget "ForgeTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4764345359BA8CB7387F6120 /* Release */,
-				A33DDD9F4B2A30900014A962 /* Debug */,
+				53548F197C362D3F9552F4B2 /* Release */,
+				01A309242FA2C9305F3DEE47 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B44F6CC87EEF05915221C4D3 /* Build configuration list for PBXProject "Forge" */ = {
+		D2AFA40E7F935CB1372D3F6F /* Build configuration list for PBXProject "Forge" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1634CBACCA0DC1725E9876AB /* Debug */,
-				4A6947BA7975260C202B53F3 /* Release */,
+				F988FD7CF0AA12889F8227A8 /* Debug */,
+				493E547789AD63B2DA5F8F74 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = DF11BD27E83DD10D7F5B6AB1 /* Project object */;
+	rootObject = 9DD19FB33F5F9273C2C65B43 /* Project object */;
 }

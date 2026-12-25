@@ -117,6 +117,7 @@ enum HevyCSV {
         return workouts
     }
 
+    #if canImport(SwiftData)
     static func export(_ workouts: [Workout]) -> String {
         func quote(_ text: String) -> String { "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
         func number(_ value: Double?) -> String { value.map { NumberText.short($0) } ?? "" }
@@ -140,4 +141,5 @@ enum HevyCSV {
         }
         return lines.joined(separator: "\n") + "\n"
     }
+    #endif
 }
