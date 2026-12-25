@@ -1,0 +1,16 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the iPhone and Apple Watch apps
+        run: xcodebuild build -quiet -project Forge.xcodeproj -scheme Forge -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Run tests
+        run: |
+          id=$(xcrun simctl list devices available --json | python3 -c "import json,sys; print(next(d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if 'iPhone' in d['name']))")
+          xcodebuild test -quiet -project Forge.xcodeproj -scheme Forge -destination "id=$id"

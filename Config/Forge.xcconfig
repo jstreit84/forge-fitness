@@ -1,0 +1,4 @@
+// The only file you need to change to run Forge on your own phone.
+// The bundle ID must be unique to you. If Xcode says it is taken, change the ending.
+FORGE_BUNDLE_ID = app.forge.fitness.uec4e6ebd
+FORGE_VERSION = 1.0

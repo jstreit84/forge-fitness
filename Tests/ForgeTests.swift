@@ -1,0 +1,142 @@
+import XCTest
+@testable import Forge
+
+final class WorkoutMathTests: XCTestCase {
+    func testOneRepMax() {
+        XCTAssertEqual(WorkoutMath.oneRepMax(weightKg: 100, reps: 1), 100)
+        XCTAssertEqual(WorkoutMath.oneRepMax(weightKg: 100, reps: 6)!, 120, accuracy: 0.001)
+        XCTAssertNil(WorkoutMath.oneRepMax(weightKg: 100, reps: 20))
+        XCTAssertNil(WorkoutMath.oneRepMax(weightKg: 0, reps: 5))
+    }
+
+    func testPlates() {
+        let lb: [Double] = [45, 35, 25, 10, 5, 2.5]
+        XCTAssertEqual(WorkoutMath.plates(target: 225, bar: 45, available: lb), .init(perSide: [45, 45], missing: 0))
+        XCTAssertEqual(WorkoutMath.plates(target: 137, bar: 45, available: lb), .init(perSide: [45], missing: 2))
+        XCTAssertEqual(WorkoutMath.plates(target: 40, bar: 45, available: lb), .init(perSide: [], missing: 0))
+    }
+
+    func testPoundsSurviveConversion() {
+        for value in stride(from: 2.5, through: 1000, by: 2.5) {
+            XCTAssertEqual(WeightUnit.lb.text(WeightUnit.lb.toKg(value)), NumberText.short(value))
+        }
+    }
+
+    func testOverlappingSleepCountsOnce() {
+        let t = Date(timeIntervalSince1970: 0)
+        let intervals = [DateInterval(start: t, duration: 100), DateInterval(start: t + 50, duration: 100), DateInterval(start: t + 200, duration: 10)]
+        XCTAssertEqual(WorkoutMath.coveredTime(intervals), 160)
+    }
+
+    func testRecordsIgnoreWarmupsAndFirstAttempts() {
+        let bench = ExerciseLibrary.byName["Bench Press (Barbell)"]!
+        func exercise(_ info: ExerciseInfo, _ kg: Double, _ kind: SetKind = .normal) -> LiveExercise {
+            LiveExercise(info: info, sets: [LiveSet(kind: kind, weightKg: kg, reps: 5, isDone: true)])
+        }
+        XCTAssertTrue(WorkoutMath.records(in: [exercise(bench, 100)], history: []).isEmpty)
+        XCTAssertTrue(WorkoutMath.records(in: [exercise(bench, 100, .warmup)], history: [exercise(bench, 90)]).isEmpty)
+        XCTAssertEqual(WorkoutMath.records(in: [exercise(bench, 100)], history: [exercise(bench, 90)]).count, 3)
+    }
+}
+
+final class LiveWorkoutTests: XCTestCase {
+    private let info = ExerciseInfo(name: "Row", muscle: .back)
+
+    func testTickingFillsFromPreviousAndStartsRest() {
+        var workout = LiveWorkout(exercises: [LiveExercise(info: info, restSeconds: 90, sets: [LiveSet(previousWeightKg: 60, previousReps: 8)])])
+        let now = Date.now
+        workout.toggleSet(workout.exercises[0].sets[0].id, at: now)
+        XCTAssertEqual(workout.volumeKg, 480)
+        XCTAssertEqual(workout.restEndsAt, now.addingTimeInterval(90))
+        XCTAssertNil(workout.nextSet)
+    }
+
+    func testSupersetRestsOnlyAfterTheLastExercise() {
+        let set = LiveSet(weightKg: 20, reps: 10)
+        var workout = LiveWorkout(exercises: [
+            LiveExercise(info: info, superset: 1, sets: [set]),
+            LiveExercise(info: info, superset: 1, sets: [LiveSet(weightKg: 20, reps: 10)]),
+        ])
+        workout.toggleSet(workout.exercises[0].sets[0].id)
+        XCTAssertNil(workout.restEndsAt)
+        workout.toggleSet(workout.exercises[1].sets[0].id)
+        XCTAssertNotNil(workout.restEndsAt)
+    }
+
+    func testFinishingDropsUndoneSets() {
+        var workout = LiveWorkout(exercises: [
+            LiveExercise(info: info, sets: [LiveSet(weightKg: 20, reps: 10), LiveSet(weightKg: 20, reps: 10)]),
+            LiveExercise(info: info),
+        ])
+        workout.toggleSet(workout.exercises[0].sets[0].id)
+        let done = workout.finished(at: .now)
+        XCTAssertEqual(done.exercises.count, 1)
+        XCTAssertEqual(done.exercises[0].sets.count, 1)
+    }
+
+    func testSyncMessageRoundTrip() throws {
+        let workout = LiveWorkout(exercises: [LiveExercise(info: info)])
+        let data = try JSONEncoder().encode(SyncMessage.live(workout))
+        guard case .live(let copy) = try JSONDecoder().decode(SyncMessage.self, from: data) else { return XCTFail() }
+        XCTAssertEqual(copy, workout)
+    }
+}
+
+final class HevyCSVTests: XCTestCase {
+    func testImport() throws {
+        let csv = #"""
+        "title","start_time","end_time","description","exercise_title","superset_id","exercise_notes","set_index","set_type","weight_lbs","reps","distance_miles","duration_seconds","rpe"
+        "Push, heavy","28 Mar 2024, 17:29","28 Mar 2024, 18:29","","Bench Press (Barbell)",,"felt ""good""",0,"warmup",135,10,,,
+        "Push, heavy","28 Mar 2024, 17:29","28 Mar 2024, 18:29","","Bench Press (Barbell)",,"",1,"normal",225,5,,,8.5
+        "Push, heavy","28 Mar 2024, 17:29","28 Mar 2024, 18:29","","Plank",,"",0,"normal",,,,60,
+        """#
+        for text in [csv, csv.replacingOccurrences(of: "\n", with: "\r\n")] {
+            let workouts = try HevyCSV.importWorkouts(text, known: ExerciseLibrary.byName)
+            XCTAssertEqual(workouts.count, 1)
+            XCTAssertEqual(workouts[0].name, "Push, heavy")
+            XCTAssertEqual(workouts[0].exercises.map(\.sets.count), [2, 1])
+            XCTAssertEqual(workouts[0].exercises[0].notes, "felt \"good\"")
+            XCTAssertEqual(workouts[0].exercises[0].sets[1].weightKg!, 102.058, accuracy: 0.01)
+            XCTAssertEqual(workouts[0].exercises[0].sets[1].rpe, 8.5)
+            XCTAssertEqual(workouts[0].exercises[1].sets[0].reps, 60)
+        }
+    }
+
+    func testRejectsOtherFiles() {
+        XCTAssertThrowsError(try HevyCSV.importWorkouts("a,b\n1,2", known: [:]))
+    }
+}
+
+final class FoodAITests: XCTestCase {
+    private func reply(_ stop: String, _ text: String) throws -> Data {
+        try JSONSerialization.data(withJSONObject: [
+            "stop_reason": stop, "content": [["type": "thinking", "thinking": ""], ["type": "text", "text": text]],
+        ] as [String: Any])
+    }
+
+    func testParsesEstimate() throws {
+        let json = #"{"is_food":true,"meal_name":"Eggs","items":[{"name":"Egg","portion":"2 large","calories":143,"protein_g":12.6,"carbs_g":0.7,"fat_g":9.5,"fiber_g":0}],"confidence":"high","assumptions":"Size."}"#
+        let meal = try FoodAI.parse(try reply("end_turn", json), status: 200)
+        XCTAssertEqual(meal.items.first?.macros.protein, 12.6)
+        XCTAssertEqual(meal.confidence, .high)
+    }
+
+    func testFailuresAreReported() throws {
+        XCTAssertThrowsError(try FoodAI.parse(Data(), status: 401))
+        XCTAssertThrowsError(try FoodAI.parse(Data(), status: 529))
+        XCTAssertThrowsError(try FoodAI.parse(try reply("max_tokens", "{\"is_food\""), status: 200))
+        XCTAssertThrowsError(try FoodAI.parse(try reply("refusal", ""), status: 200))
+        let empty = #"{"is_food":false,"meal_name":"","items":[],"confidence":"low","assumptions":""}"#
+        XCTAssertThrowsError(try FoodAI.parse(try reply("end_turn", empty), status: 200))
+    }
+
+    func testRequestShape() throws {
+        let request = try FoodAI.request(apiKey: "k", model: .opus, photo: Data([1]), note: "with butter", previous: nil)
+        let body = try JSONSerialization.jsonObject(with: request.httpBody!) as! [String: Any]
+        XCTAssertEqual(body["model"] as? String, "claude-opus-5-6")
+        XCTAssertNotNil((body["output_config"] as? [String: Any])?["format"])
+        XCTAssertEqual(request.value(forHTTPHeaderField: "x-api-key"), "k")
+        let haiku = try FoodAI.request(apiKey: "k", model: .haiku, photo: nil, note: "toast", previous: nil)
+        XCTAssertNil(haiku.value(forHTTPHeaderField: "anthropic-beta"))
+    }
+}
