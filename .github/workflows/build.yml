@@ -15,8 +15,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the iPhone and Apple Watch apps
-        run: xcodebuild build -quiet -project Forge.xcodeproj -scheme Forge -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild build -quiet -project Forge.xcodeproj -scheme Forge -destination 'generic/platform=iOS Simulator' -derivedDataPath build ONLY_ACTIVE_ARCH=NO
       - name: Run tests
         run: |
           id=$(xcrun simctl list devices available --json | python3 -c "import json,sys; print(next(d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if 'iPhone' in d['name']))")
           xcodebuild test -quiet -project Forge.xcodeproj -scheme Forge -destination "id=$id"
+      - name: Zip the simulator app, open it and take a screenshot
+        run: |
+          app=build/Build/Products/Debug-iphonesimulator/Forge.app
+          lipo -archs "$app/Forge"
+          mkdir -p preview
+          ditto -c -k --keepParent "$app" preview/Forge-simulator.zip
+          id=$(xcrun simctl list devices available --json | python3 -c "import json,sys; print(next(d['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if 'iPhone' in d['name']))")
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$app"
+          xcrun simctl launch "$id" "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")"
+          sleep 25
+          xcrun simctl io "$id" screenshot preview/launch.png
+          xcrun simctl spawn "$id" launchctl list | grep "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview
+          path: preview
+          if-no-files-found: ignore
