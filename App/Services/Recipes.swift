@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 struct Recipe: Codable, Hashable, Identifiable {
     var id = UUID()
