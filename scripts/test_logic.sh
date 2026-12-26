@@ -8,7 +8,7 @@ mkdir -p "$work/Sources/Forge" "$work/Tests/ForgeTests"
 cd "$root"
 cp Shared/Coach.swift Shared/Exercises.swift Shared/LiveWorkout.swift Shared/WorkoutMath.swift Shared/SyncMessage.swift \
    App/Services/Nutrition.swift App/Services/Diet.swift App/Services/FoodAI.swift App/Services/Recipes.swift \
-   App/Services/HevyCSV.swift "$work/Sources/Forge/"
+   App/Services/HevyCSV.swift App/Services/ExerciseGuide.swift "$work/Sources/Forge/"
 cp Tests/*.swift "$work/Tests/ForgeTests/"
 cat > "$work/Package.swift" <<'P'
 // swift-tools-version:5.9

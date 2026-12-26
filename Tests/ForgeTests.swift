@@ -265,3 +265,45 @@ final class CoachTests: XCTestCase {
         XCTAssertEqual(ready.sets[1].reps, 6)
     }
 }
+
+final class ExerciseGuideTests: XCTestCase {
+    func testEveryBuiltInExerciseHasInstructions() {
+        for info in ExerciseLibrary.all {
+            guard let guide = ExerciseGuide.of(info.name) else { XCTFail("No guide for \(info.name)"); continue }
+            XCTAssertGreaterThanOrEqual(guide.steps.count, 4, info.name)
+            XCTAssertFalse(guide.watchFor.isEmpty, info.name)
+        }
+        let listed = MuscleGroup.allCases.flatMap { ExerciseGuide.options(for: $0, gear: Set(Gear.allCases)) }
+        XCTAssertEqual(Set(listed), Set(ExerciseLibrary.all))
+        XCTAssertEqual(listed.count, ExerciseLibrary.all.count)
+        // A misspelled equipment name would be dropped, making the exercise look equipment-free.
+        for info in ExerciseLibrary.all where info.name.contains("Machine)") { XCTAssertEqual(ExerciseGuide.of(info.name)?.gear, [.machines]) }
+        for info in ExerciseLibrary.all where info.name.contains("(Dumbbell)") { XCTAssertTrue(ExerciseGuide.of(info.name)!.gear.contains(.dumbbells)) }
+        for info in ExerciseLibrary.all where info.name.contains("(Barbell)") { XCTAssertTrue(ExerciseGuide.of(info.name)!.gear.contains(.barbell)) }
+        for info in ExerciseLibrary.all where info.name.contains("(Cable)") { XCTAssertEqual(ExerciseGuide.of(info.name)?.gear, [.cables]) }
+        for info in ExerciseLibrary.all where info.name.contains("(Band)") { XCTAssertEqual(ExerciseGuide.of(info.name)?.gear, [.bands]) }
+    }
+
+    func testBuilderUsesOnlyTheEquipmentYouHave() {
+        let home = WorkoutBuilder.build(muscles: [.chest, .back], gear: [.dumbbells, .bench])
+        XCTAssertEqual(home.count, 6)
+        XCTAssertEqual(Set(home).count, 6)
+        XCTAssertEqual(Set(home.map(\.muscle)), [.chest, .back])
+        XCTAssertTrue(home.allSatisfy { ExerciseGuide.of($0.name)!.gear.isSubset(of: [.dumbbells, .bench]) })
+        for muscle in [MuscleGroup.chest, .back, .shoulders, .triceps, .quads, .hamstrings, .glutes, .calves, .core, .cardio] {
+            XCTAssertFalse(WorkoutBuilder.build(muscles: [muscle], gear: []).isEmpty, muscle.rawValue)
+        }
+        XCTAssertTrue(WorkoutBuilder.build(muscles: [], gear: Set(Gear.allCases)).isEmpty)
+    }
+
+    func testSwapNeverRepeats() {
+        let gear = Set(Gear.allCases)
+        let workout = WorkoutBuilder.build(muscles: [.chest], gear: gear)
+        let other = WorkoutBuilder.swap(workout[0], in: workout, gear: gear)!
+        XCTAssertFalse(workout.contains(other))
+        XCTAssertEqual(other.muscle, .chest)
+        let raise = ExerciseLibrary.byName["Standing Calf Raise"]!
+        XCTAssertNil(WorkoutBuilder.swap(raise, in: [raise], gear: []))
+        XCTAssertEqual(Gear.decode(Gear.everything), gear)
+    }
+}

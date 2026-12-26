@@ -22,6 +22,9 @@ struct TrainView: View {
                         Label(store.live == nil ? "Start empty workout" : "Return to workout", systemImage: "play.fill")
                             .font(.headline)
                     }
+                    NavigationLink { BuildWorkoutView(openWorkout: openWorkout) } label: {
+                        Label("Build a workout", systemImage: "wand.and.stars").font(.headline)
+                    }
                 }
                 Section("Routines") {
                     ForEach(routines) { routine in
@@ -243,6 +246,7 @@ struct ExercisePicker: View {
     @State private var muscle: MuscleGroup?
     @State private var picked: [ExerciseInfo] = []
     @State private var isCreating = false
+    @State private var guide: ExerciseInfo?
     @State private var draft = ExerciseInfo(name: "", muscle: .chest)
 
     private var matches: [ExerciseInfo] {
@@ -261,21 +265,26 @@ struct ExercisePicker: View {
                     ForEach(MuscleGroup.allCases) { Text($0.rawValue).tag(MuscleGroup?.some($0)) }
                 }
                 ForEach(matches) { info in
-                    Button {
-                        if let i = picked.firstIndex(of: info) { picked.remove(at: i) } else { picked.append(info) }
-                    } label: {
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text(info.name)
-                                Text(info.muscle.rawValue).font(.caption).foregroundStyle(.secondary)
+                    HStack {
+                        Button {
+                            if let i = picked.firstIndex(of: info) { picked.remove(at: i) } else { picked.append(info) }
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(info.name)
+                                    Text(info.muscle.rawValue).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                if picked.contains(info) { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.accent) }
                             }
-                            Spacer()
-                            if picked.contains(info) { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.accent) }
+                            .contentShape(Rectangle())
                         }
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(picked.contains(info) ? .isSelected : [])
+                        Button { guide = info } label: { Image(systemName: "info.circle").frame(width: 36, height: 36) }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("How to do \(info.name)")
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(picked.contains(info) ? .isSelected : [])
                 }
                 Button("Create \(search.isEmpty ? "an exercise" : "\"\(search)\"")", systemImage: "plus") {
                     draft = ExerciseInfo(name: search, muscle: muscle ?? .chest)
@@ -296,6 +305,7 @@ struct ExercisePicker: View {
                 }
             }
             .sheet(isPresented: $isCreating) { creator }
+            .sheet(item: $guide) { ExerciseGuideSheet(info: $0) }
         }
     }
 

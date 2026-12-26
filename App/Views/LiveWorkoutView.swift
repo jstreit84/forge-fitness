@@ -8,6 +8,7 @@ struct LiveWorkoutView: View {
     @State private var confirmDiscard = false
     @State private var confirmFinish = false
     @State private var plateTarget: PlateTarget?
+    @State private var guide: ExerciseInfo?
 
     struct PlateTarget: Identifiable {
         let id = UUID()
@@ -20,7 +21,8 @@ struct LiveWorkoutView: View {
                 List {
                     Section { header(live) }
                     ForEach(live.exercises) { exercise in
-                        ExerciseSection(exercise: exercise, unit: unit) { plateTarget = PlateTarget(weight: $0) }
+                        ExerciseSection(exercise: exercise, unit: unit, showPlates: { plateTarget = PlateTarget(weight: $0) },
+                                        showGuide: { guide = exercise.info })
                     }
                     Section {
                         Button("Add exercises", systemImage: "plus") { isPicking = true }
@@ -54,6 +56,7 @@ struct LiveWorkoutView: View {
                 }
                 .sheet(isPresented: $isPicking) { ExercisePicker { store.add($0) } }
                 .sheet(item: $plateTarget) { PlateCalculator(target: $0.weight, unit: unit) }
+                .sheet(item: $guide) { ExerciseGuideSheet(info: $0) }
             }
         }
     }
@@ -78,6 +81,7 @@ private struct ExerciseSection: View {
     let exercise: LiveExercise
     let unit: WeightUnit
     let showPlates: (Double) -> Void
+    let showGuide: () -> Void
     @Environment(WorkoutStore.self) private var store
 
     var body: some View {
@@ -90,6 +94,9 @@ private struct ExerciseSection: View {
                     }
                 }
                 Spacer()
+                Button(action: showGuide) { Image(systemName: "info.circle").font(.title3).frame(width: 36, height: 36) }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("How to do \(exercise.info.name)")
                 menu
             }
             if let note = exercise.coachNote {

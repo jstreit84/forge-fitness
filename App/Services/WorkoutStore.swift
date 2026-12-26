@@ -48,6 +48,10 @@ final class WorkoutStore {
 
     func startEmpty() { start(LiveWorkout(name: Self.defaultName())) }
 
+    func start(name: String, exercises: [LiveExercise]) {
+        start(RoutineTemplate(name: name, exercises: withPrevious(exercises)).start())
+    }
+
     func start(_ routine: Routine) {
         start(RoutineTemplate(id: routine.id, name: routine.name, exercises: withPrevious(routine.exercises)).start())
     }

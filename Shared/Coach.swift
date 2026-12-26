@@ -53,7 +53,13 @@ enum Coach {
                         now: Date = .now) -> LiveExercise {
         var exercise = exercise
         exercise.coachNote = nil
-        guard let last = sessions.first else { return exercise }
+        guard let last = sessions.first else {
+            if goal != .off, exercise.info.mode == .weightReps {
+                let range = goal.repRange(for: exercise.info)
+                exercise.coachNote = "First time: pick a weight you could lift 2 more times after \(range.lowerBound) to \(range.upperBound) reps."
+            }
+            return exercise
+        }
         // A newly added exercise starts with as many sets as last time.
         if exercise.sets.count == 1, exercise.sets[0].weightKg == nil, exercise.sets[0].reps == nil {
             exercise.sets = last.sets.map { LiveSet(kind: $0.kind) }

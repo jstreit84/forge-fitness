@@ -25,6 +25,12 @@ Program removes that limit and is needed for TestFlight or the App Store.
 In Hevy, export your workouts as CSV. In Forge, go to Settings, **Import from Hevy (CSV)**. Weights, reps, RPE, notes,
 warm-ups and supersets come across. Distances do not. Importing the same file twice does not create duplicates.
 
+## Building a workout
+
+In the Train tab, **Build a workout** asks which muscles you want to train and what equipment you have, then suggests
+exercises that fit. Tap one for step-by-step instructions, or the arrows to swap it. The info button shows the same
+instructions during a workout. Instructions are text; the video button opens a YouTube search.
+
 ## Targets
 
 When you start a routine, Forge suggests a weight and reps for each set and says why. It adds weight once you reach the top
