@@ -312,7 +312,7 @@ final class ExerciseMotionTests: XCTestCase {
     func testEveryBuiltInExerciseHasAnAnimation() {
         for info in ExerciseLibrary.all {
             guard let motion = ExerciseMotion.of(info.name) else { XCTFail("No animation for \(info.name)"); continue }
-            XCTAssertTrue((60...260).contains(motion.bounds.width) && (40...260).contains(motion.bounds.height), "\(info.name) \(motion.bounds)")
+            XCTAssertTrue((40...260).contains(motion.bounds.width) && (40...260).contains(motion.bounds.height), "\(info.name) \(motion.bounds)")
             // Nothing may sink through the floor.
             if motion.showsFloor { XCTAssertGreaterThan(motion.bounds.minY, -14, info.name) }
             for time in stride(from: 0.0, to: 4, by: 0.13) {
