@@ -266,6 +266,7 @@ struct ExercisePicker: View {
                 }
                 ForEach(matches) { info in
                     HStack {
+                        GuideButton(info: info) { guide = info }
                         Button {
                             if let i = picked.firstIndex(of: info) { picked.remove(at: i) } else { picked.append(info) }
                         } label: {
@@ -281,9 +282,6 @@ struct ExercisePicker: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(picked.contains(info) ? .isSelected : [])
-                        Button { guide = info } label: { Image(systemName: "info.circle").frame(width: 36, height: 36) }
-                            .buttonStyle(.borderless)
-                            .accessibilityLabel("How to do \(info.name)")
                     }
                 }
                 Button("Create \(search.isEmpty ? "an exercise" : "\"\(search)\"")", systemImage: "plus") {

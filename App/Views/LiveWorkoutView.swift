@@ -87,6 +87,7 @@ private struct ExerciseSection: View {
     var body: some View {
         Section {
             HStack {
+                GuideButton(info: exercise.info, open: showGuide)
                 VStack(alignment: .leading) {
                     Text(exercise.info.name).font(.headline)
                     if let group = exercise.superset {
@@ -94,9 +95,6 @@ private struct ExerciseSection: View {
                     }
                 }
                 Spacer()
-                Button(action: showGuide) { Image(systemName: "info.circle").font(.title3).frame(width: 36, height: 36) }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("How to do \(exercise.info.name)")
                 menu
             }
             if let note = exercise.coachNote {

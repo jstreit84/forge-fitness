@@ -28,8 +28,9 @@ warm-ups and supersets come across. Distances do not. Importing the same file tw
 ## Building a workout
 
 In the Train tab, **Build a workout** asks which muscles you want to train and what equipment you have, then suggests
-exercises that fit. Tap one for step-by-step instructions, or the arrows to swap it. The info button shows the same
-instructions during a workout. Instructions are text; the video button opens a YouTube search.
+exercises that fit. Tap one for step-by-step instructions, or the arrows to swap it. Tapping an exercise's picture shows the same
+instructions during a workout. Each built-in exercise has an animated figure, drawn by the app from the poses in
+`App/Services/ExerciseMotionData.swift`, so it works offline. The video button opens a YouTube search.
 
 ## Targets
 

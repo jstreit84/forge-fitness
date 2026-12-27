@@ -307,3 +307,30 @@ final class ExerciseGuideTests: XCTestCase {
         XCTAssertEqual(Gear.decode(Gear.everything), gear)
     }
 }
+
+final class ExerciseMotionTests: XCTestCase {
+    func testEveryBuiltInExerciseHasAnAnimation() {
+        for info in ExerciseLibrary.all {
+            guard let motion = ExerciseMotion.of(info.name) else { XCTFail("No animation for \(info.name)"); continue }
+            XCTAssertTrue((60...260).contains(motion.bounds.width) && (40...260).contains(motion.bounds.height), "\(info.name) \(motion.bounds)")
+            // Nothing may sink through the floor.
+            if motion.showsFloor { XCTAssertGreaterThan(motion.bounds.minY, -14, info.name) }
+            for time in stride(from: 0.0, to: 4, by: 0.13) {
+                for case .line(_, _, let points) in motion.shapes(at: time) {
+                    XCTAssertTrue(points.allSatisfy { $0.x.isFinite && $0.y.isFinite }, info.name)
+                }
+            }
+        }
+    }
+
+    func testMovesBetweenPosesAndRepeats() {
+        func hand(_ motion: ExerciseMotion, _ time: Double) -> CGFloat {
+            for case .disc(.gear, _, let center) in motion.shapes(at: time) { return center.y }
+            return .nan
+        }
+        let curl = ExerciseMotion.of("Bicep Curl (Dumbbell)")!
+        XCTAssertGreaterThan(hand(curl, 1.7), hand(curl, 0) + 30)
+        XCTAssertEqual(hand(curl, 0), hand(curl, 3.1), accuracy: 0.5)
+        XCTAssertTrue(ExerciseMotion.of("Plank")!.isStill)
+    }
+}

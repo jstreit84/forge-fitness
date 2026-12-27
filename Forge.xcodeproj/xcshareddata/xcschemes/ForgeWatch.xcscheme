@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E9614CCF007BFAF813618F6E"
+               BlueprintIdentifier = "0CFC2B213C420FB9A877D390"
                BuildableName = "ForgeWatch.app"
                BlueprintName = "ForgeWatch"
                ReferencedContainer = "container:Forge.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E9614CCF007BFAF813618F6E"
+            BlueprintIdentifier = "0CFC2B213C420FB9A877D390"
             BuildableName = "ForgeWatch.app"
             BlueprintName = "ForgeWatch"
             ReferencedContainer = "container:Forge.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E9614CCF007BFAF813618F6E"
+            BlueprintIdentifier = "0CFC2B213C420FB9A877D390"
             BuildableName = "ForgeWatch.app"
             BlueprintName = "ForgeWatch"
             ReferencedContainer = "container:Forge.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E9614CCF007BFAF813618F6E"
+            BlueprintIdentifier = "0CFC2B213C420FB9A877D390"
             BuildableName = "ForgeWatch.app"
             BlueprintName = "ForgeWatch"
             ReferencedContainer = "container:Forge.xcodeproj">

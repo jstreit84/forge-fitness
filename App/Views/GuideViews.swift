@@ -13,6 +13,11 @@ struct BuildWorkoutView: View {
     @State private var workout: [ExerciseInfo] = []
     @State private var isSaved = false
 
+    init(muscles: [MuscleGroup] = [], openWorkout: @escaping () -> Void) {
+        self.openWorkout = openWorkout
+        _muscles = State(initialValue: muscles)
+    }
+
     private var gear: Set<Gear> { Gear.decode(storedGear) }
     private var name: String { muscles.map(\.rawValue).joined(separator: ", ") }
 
@@ -43,6 +48,7 @@ struct BuildWorkoutView: View {
         }
         .navigationTitle("Build a workout")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { if workout.isEmpty { rebuild() } }
         .onChange(of: muscles) { rebuild() }
         .onChange(of: storedGear) { rebuild() }
     }
@@ -53,6 +59,7 @@ struct BuildWorkoutView: View {
             ForEach(workout) { info in
                 NavigationLink { ExerciseGuideView(info: info) } label: {
                     HStack {
+                        ExerciseThumbnail(info: info)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(info.name).font(.headline)
                             Text(info.muscle.rawValue).font(.caption).foregroundStyle(.secondary)
@@ -140,6 +147,7 @@ struct ExerciseGuideView: View {
 
     var body: some View {
         List {
+            if ExerciseMotion.of(info.name) != nil { Section { ExerciseAnimation(info: info) } }
             if let guide = ExerciseGuide.of(info.name) {
                 Section("How to do it") {
                     ForEach(Array(guide.steps.enumerated()), id: \.offset) { index, step in
@@ -180,5 +188,21 @@ struct ExerciseGuideSheet: View {
         NavigationStack {
             ExerciseGuideView(info: info).toolbar { Button("Done") { dismiss() } }
         }
+    }
+}
+
+/// Opens the instructions. Shows the exercise's picture, or an info symbol for exercises someone added.
+struct GuideButton: View {
+    let info: ExerciseInfo
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            if ExerciseMotion.of(info.name) != nil { ExerciseThumbnail(info: info) } else {
+                Image(systemName: "info.circle").font(.title3).frame(width: 56, height: 56)
+            }
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel("How to do \(info.name)")
     }
 }
