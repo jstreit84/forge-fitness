@@ -9,7 +9,15 @@ import XCTest
 final class ScreenTests: XCTestCase {
     private func save(_ name: String, _ view: some View, size: CGSize, dark: Bool = false) throws {
         guard let folder = ProcessInfo.processInfo.environment["PREVIEW_DIR"] else { throw XCTSkip("PREVIEW_DIR is not set") }
-        let window = UIWindow(frame: CGRect(origin: .zero, size: size))
+        // A window draws nothing until it belongs to a scene, and the app may still be connecting its own.
+        var scene: UIWindowScene?
+        for _ in 0..<50 {
+            scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+            if scene?.activationState == .foregroundActive { break }
+            RunLoop.main.run(until: .now + 0.2)
+        }
+        let window = UIWindow(windowScene: try XCTUnwrap(scene))
+        window.frame = CGRect(origin: .zero, size: size)
         window.overrideUserInterfaceStyle = dark ? .dark : .light
         window.rootViewController = UIHostingController(rootView: view)
         window.makeKeyAndVisible()
@@ -32,7 +40,7 @@ final class ScreenTests: XCTestCase {
                     Text(info.name).font(.system(size: 8)).lineLimit(1)
                 }
             }
-        }, size: CGSize(width: 1060, height: 800))
+        }.background(Color(uiColor: .systemBackground)), size: CGSize(width: 1060, height: 800))
     }
 
     func testGuideScreens() throws {
